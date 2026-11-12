@@ -1,0 +1,11 @@
+# Maven
+**/target/
+
+# Logs
+*.log
+
+# Configuration locale contenant les identifiants
+**/application.properties
+
+# Eclipse
+**/.metadata/
