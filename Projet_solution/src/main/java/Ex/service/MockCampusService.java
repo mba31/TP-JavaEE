@@ -2,6 +2,7 @@ package Ex.service;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
+import Ex.erreurs.CampusNotFoundException;
 import Ex.modele.Campus;
 import jakarta.annotation.PostConstruct;
 
@@ -66,5 +67,20 @@ public class MockCampusService implements ICampusService {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	@Override
+	public void updateCampus(String nomC, String ville) {
+
+	    Campus campus = storage.get(nomC);
+
+	    if (campus == null) {
+	        throw new CampusNotFoundException(
+	            "Le campus '" + nomC + "' n'existe pas."
+	        );
+	    }
+
+	    campus.setVille(ville);
+	}
+	
    
 }

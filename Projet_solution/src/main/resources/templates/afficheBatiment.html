@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Détails du bâtiment</title>
+</head>
+
+<body>
+
+    <h1>Détails du bâtiment</h1>
+
+    <p>
+        <strong>Code du bâtiment :</strong>
+        <span th:text="${batiment.codeB}"></span>
+    </p>
+
+    <p>
+        <strong>Année de construction :</strong>
+        <span th:text="${batiment.anneeC}"></span>
+    </p>
+
+    <p>
+        <strong>Campus :</strong>
+        <span th:text="${batiment.campus != null ? batiment.campus.nomC : 'Aucun'}"></span>
+    </p>
+
+    <br>
+	
+	<h2>Salles du bâtiment</h2>
+
+	<p>
+	    <strong>Nombre de salles :</strong>
+	    <span th:text="${#lists.size(batiment.salles)}"></span>
+	</p>
+
+	<table border="1">
+	    <thead>
+	        <tr>
+	            <th>Numéro</th>
+	            <th>Capacité</th>
+	            <th>Type</th>
+	            <th>Étage</th>
+	            <th>Accessibilité</th>
+	        </tr>
+	    </thead>
+
+	    <tbody>
+	        <tr th:each="salle : ${batiment.salles}">
+	            <td th:text="${salle.numSalle}"></td>
+	            <td th:text="${salle.capacite}"></td>
+	            <td th:text="${salle.typeS}"></td>
+	            <td th:text="${salle.etage}"></td>
+	            <td th:text="${salle.accessibilite}"></td>
+	        </tr>
+	    </tbody>
+	</table>
+
+	<p th:if="${#lists.isEmpty(batiment.salles)}">
+	    Aucune salle enregistrée dans ce bâtiment.
+	</p>
+
+	<p>
+	    <strong>Capacité totale du bâtiment :</strong>
+	    <span th:text="${capaciteTotale}"></span> places
+	</p>
+	
+    <a th:href="@{/batiments}">Retour à la liste des bâtiments</a>
+
+</body>
+</html>

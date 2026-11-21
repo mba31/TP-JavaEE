@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une salle</title>
+</head>
+
+<body>
+
+<h1>Ajouter une salle</h1>
+
+<form th:action="@{/salles/create}"
+      th:object="${salle}"
+      method="post">
+
+    <p>
+        <label>Numéro de salle :</label>
+        <input type="text" th:field="*{numSalle}" required>
+    </p>
+
+    <p>
+        <label>Capacité :</label>
+        <input type="number" th:field="*{capacite}" min="0" required>
+    </p>
+
+    <p>
+        <label>Type de salle :</label>
+        <select th:field="*{typeS}" required>
+            <option value="">-- Sélectionner un type --</option>
+            <option th:each="type : ${types}"
+                    th:value="${type}"
+                    th:text="${type}">
+            </option>
+        </select>
+    </p>
+
+    <p>
+        <label>Accessibilité :</label>
+        <input type="text" th:field="*{accessibilite}">
+    </p>
+
+    <p>
+        <label>Étage :</label>
+        <input type="text" th:field="*{etage}">
+    </p>
+
+    <p>
+        <label>Bâtiment :</label>
+        <select th:field="*{batiment.codeB}" required>
+            <option value="">-- Sélectionner un bâtiment --</option>
+            <option th:each="batiment : ${batiments}"
+                    th:value="${batiment.codeB}"
+                    th:text="${batiment.codeB}">
+            </option>
+        </select>
+    </p>
+
+    <button type="submit">Ajouter</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/salles}">Retour à la liste</a>
+
+</body>
+</html>

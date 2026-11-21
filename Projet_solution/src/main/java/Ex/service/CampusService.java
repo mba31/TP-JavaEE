@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import Ex.domain.CampusRepository;
+import Ex.erreurs.CampusNotFoundException;
 import Ex.modele.Campus;
 import jakarta.transaction.Transactional;
 
@@ -63,6 +64,15 @@ public class CampusService implements ICampusService {
     
     public Optional<Campus> campusAvecLesBatiments(Campus campus)
     {return cr.findByCampusWithAllBatiments(campus);}
+    
+    @Override
+    public void updateCampus(String nomC, String ville) {
+    	Campus campus = cr.findById(nomC)
+    			.orElseThrow(() -> new CampusNotFoundException(
+    					"Le campus '" + nomC + "' n'existe pas."));
+    	campus.setVille(ville);
+    	cr.save(campus);
+    }
     
     
 }

@@ -72,4 +72,6 @@ public interface CampusRepository extends JpaRepository<Campus, String> {
 			+ "and s.capacite >= 30")
 	List<Salle> sallesAccessiblesCampus(@Param("nomC") String nomC);
 	
+	
+	
 }

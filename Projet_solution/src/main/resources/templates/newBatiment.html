@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un bâtiment</title>
+</head>
+<body>
+
+<h1>Ajouter un bâtiment</h1>
+
+<form th:action="@{/batiments/create}" th:object="${batiment}" method="post">
+
+    <p>
+        <label>Code du bâtiment :</label>
+        <input type="text" th:field="*{codeB}" required>
+    </p>
+
+    <p>
+        <label>Année de construction :</label>
+        <input type="number" th:field="*{anneeC}" min="1800" required>
+    </p>
+
+    <p>
+        <label>Campus :</label>
+        <select th:field="*{campus.nomC}" required>
+            <option value="">-- Sélectionner un campus --</option>
+            <option th:each="campus : ${campuses}"
+                    th:value="${campus.nomC}"
+                    th:text="${campus.nomC}">
+            </option>
+        </select>
+    </p>
+
+    <button type="submit">Ajouter</button>
+</form>
+
+<a th:href="@{/batiments}">Retour à la liste</a>
+
+</body>
+</html>

@@ -15,5 +15,11 @@ public interface IBatimentService {
 	
 	Optional<Batiment> batimentParCodeB(String id);
 	
-
+	int capaciteTotale(String codeB);
+	
+	void createBatiemnt(Batiment batiment);
+	
+	void updateBatiment(String codeB, int anneeC, String nomCampus);
+	
+	void deleteBatiment(String codeB);
 }

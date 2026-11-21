@@ -21,5 +21,7 @@ public interface ICampusService {
 	List<Campus> avecLesBatiments();
 	
 	Optional<Campus> campusAvecLesBatiments(Campus campus);
+	
+	void updateCampus(String nomC, String ville);
 
 }

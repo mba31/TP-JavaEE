@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des bâtiments</title>
+</head>
+
+<body>
+
+    <h1>Liste des bâtiments</h1>
+	
+	<a th:href="@{/batiments/new}">+ Ajouter un bâtiment</a>
+	<br><br>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Code du bâtiment</th>
+                <th>Année de construction</th>
+                <th>Campus</th>
+				<th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="batiment : ${batiments}">
+				<td>
+				    <a th:href="@{/batiments/{codeB}(codeB=${batiment.codeB})}"
+				       th:text="${batiment.codeB}">
+				    </a>
+				</td>
+                <td th:text="${batiment.anneeC}"></td>
+                <td th:text="${batiment.campus != null ? batiment.campus.nomC : 'Aucun'}"></td>
+            
+				<td>
+				    <a th:href="@{/batiments/edit/{codeB}(codeB=${batiment.codeB})}">
+				        Modifier
+				    </a>
+
+				    <form th:action="@{/batiments/delete/{codeB}(codeB=${batiment.codeB})}"
+				          method="post"
+				          style="display:inline"
+				          onsubmit="return confirm('Supprimer ce bâtiment ?');">
+
+				        <button type="submit">Supprimer</button>
+				    </form>
+				</td>
+				
+			</tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/index}">Retour à l'accueil</a>
+
+</body>
+</html>

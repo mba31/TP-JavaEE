@@ -16,8 +16,11 @@ public class Campus {
 	@OneToMany(fetch = FetchType.LAZY, mappedBy="campus", cascade = CascadeType.REMOVE)
 	private List<Batiment> batiments = new ArrayList<Batiment>();
 	
+
 	public Campus() {
 	}
+	
+	
 	
 	public Campus(String nomC, String ville) {
 		super();

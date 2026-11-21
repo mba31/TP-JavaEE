@@ -35,24 +35,23 @@ public class CampusController {
 	
 	@GetMapping("/{nomC}")
 	 public String afficheCampus(@PathVariable String nomC, Model model) {
-	        return cs.campusParId(nomC)
-	                .map(campus -> {
-	                    model.addAttribute("campus", campus);
-	                    return "afficheCampus";
-	                })
-	                .orElse("afficheCampusNotFound");
+	        Campus campus = cs.campusParId(nomC)
+	        		.orElseThrow(() -> new CampusNotFoundException(
+	        				"Le campus '" + nomC + "' n'existe pas."));
+	        		model.addAttribute("campus", campus);
+	        		return "afficheCampus";
 	    }
-	
+	 
 	@GetMapping("/newCampus")
     public String showCreateForm(Model model) {
         model.addAttribute("campus", new Campus());
         return "newCampus";
-    }
+    } 
 	
 	@PostMapping(value = "/processNewCampus")
 	public String createCampus(@ModelAttribute("newCampus") Campus campus) {
-	cs.createCampus(campus);
-	return "redirect:/campus/listeCampus"; 
+		cs.createCampus(campus);
+		return "redirect:/campus/listeCampus"; 
 	}
 	
 	@PostMapping("/delete/{nomC}") 
@@ -60,5 +59,20 @@ public class CampusController {
         cs.deleteCampus(nomC); 
         return "redirect:/campus/listeCampus"; 
     }
+	
+	@GetMapping("/edit/{nomC}")
+	public String showEditForm(@PathVariable String nomC, Model model) {
+		Campus campus = cs.campusParId(nomC).orElseThrow(() ->
+		new CampusNotFoundException( 
+				"Le campus '" + nomC + "' n'existe pas."));
+		model.addAttribute("campus", campus);
+		return "editCampus";
+	}
+	
+	@PostMapping("/update/{nomC}")
+	public String updateCampus(@PathVariable("nomC") String nomC, @RequestParam("ville") String ville) {
+		cs.updateCampus(nomC,  ville);
+		return "redirect:/campus/listeCampus";
+	}
 	
 }

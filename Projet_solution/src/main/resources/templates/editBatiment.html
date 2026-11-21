@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un bâtiment</title>
+</head>
+<body>
+
+<h1>Modifier un bâtiment</h1>
+
+<form th:action="@{/batiments/update/{codeB}(codeB=${batiment.codeB})}"
+      method="post">
+
+    <p>
+        <label>Code du bâtiment :</label>
+        <input type="text" th:value="${batiment.codeB}" readonly>
+    </p>
+
+    <p>
+        <label>Année de construction :</label>
+        <input type="number" name="anneeC"
+               th:value="${batiment.anneeC}" required>
+    </p>
+
+    <p>
+        <label>Campus :</label>
+        <select name="nomCampus" required>
+            <option th:each="campus : ${campuses}"
+                    th:value="${campus.nomC}"
+                    th:text="${campus.nomC}"
+                    th:selected="${batiment.campus != null and campus.nomC == batiment.campus.nomC}">
+            </option>
+        </select>
+    </p>
+
+    <button type="submit">Enregistrer</button>
+</form>
+
+<a th:href="@{/batiments}">Retour à la liste</a>
+
+</body>
+</html>

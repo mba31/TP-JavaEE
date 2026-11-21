@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des salles</title>
+</head>
+
+<body>
+
+<h1>Liste des salles</h1>
+
+<a th:href="@{/salles/new}">+ Ajouter une salle</a>
+
+<br><br>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Numéro</th>
+            <th>Capacité</th>
+            <th>Type</th>
+            <th>Accessibilité</th>
+            <th>Étage</th>
+            <th>Bâtiment</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="salle : ${salles}">
+
+            <td th:text="${salle.numSalle}"></td>
+            <td th:text="${salle.capacite}"></td>
+            <td th:text="${salle.typeS}"></td>
+            <td th:text="${salle.accessibilite}"></td>
+            <td th:text="${salle.etage}"></td>
+
+            <td th:text="${salle.batiment != null ? salle.batiment.codeB : 'Aucun'}"></td>
+
+            <td>
+                <a th:href="@{/salles/edit/{numSalle}(numSalle=${salle.numSalle})}">
+                    Modifier
+                </a>
+
+                <form th:action="@{/salles/delete/{numSalle}(numSalle=${salle.numSalle})}"
+                      method="post"
+                      style="display:inline"
+                      onsubmit="return confirm('Supprimer cette salle ?');">
+
+                    <button type="submit">Supprimer</button>
+                </form>
+            </td>
+
+        </tr>
+    </tbody>
+</table>
+
+<br>
+
+<a th:href="@{/index}">Retour à l'accueil</a>
+
+</body>
+</html>

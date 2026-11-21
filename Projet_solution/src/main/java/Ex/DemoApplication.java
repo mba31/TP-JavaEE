@@ -5,7 +5,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 
+import Ex.modele.Batiment;
+import Ex.modele.Salle;
 import Ex.service.ICampusCapacity;
+import Ex.service.IComposanteCapacity;
 
 @SpringBootApplication
 public class DemoApplication {
@@ -98,9 +101,71 @@ public class DemoApplication {
 	                + " - Capacité : " + s.getCapacite()
 	            );
 	        });
-	        
-        
         }; 
+    }
+    
+    
+    @Bean
+    CommandLineRunner testerComposante(IComposanteCapacity service) {
+        return args -> {
+        	 // ==================================================
+	         // 1. récupérer les salles de la FDS
+	         // ==================================================
+            System.out.println(
+                "Nombre de salles FDS : " + service.compterSalles("FDS")
+            );
+             // ==================================================
+	         // 2. places assises dans le bâtiment
+	         // ==================================================
+            
+            System.out.println(
+            	    "Capacité totale de la FDS : " + service.calculerCapacite("FDS")
+            	);
+             // ==================================================
+	         // 3. compter les salles par leurs types
+	         // ==================================================
+            
+            System.out.println("Nombre de salles par type pour la FDS :");
+
+            for (Object[] resultat : service.compterSallesParType("FDS")) {
+                System.out.println(
+                    "Type : " + resultat[0] + " | Nombre : " + resultat[1]
+                );
+            }
+	         // ==================================================
+	         // 4. Salles accessibles PMR
+	         // ==================================================
+	            
+            System.out.println("=== Salles PMR de la FDS ===");
+
+            for (Salle salle : service.listerSallesPMR("FDS")) {
+                System.out.println(salle);
+            }
+            
+	         // ==================================================
+	         // 5. Toutes les salles
+	         // ==================================================
+	
+	         System.out.println("\n=== Liste des salles de la FDS ===");
+	
+	         for (Salle salle : service.listerSalles("FDS")) {
+	             System.out.println(salle);
+	         }
+	
+	
+	         // ==================================================
+	         // 6. Bâtiments exploités
+	         // ==================================================
+	
+	         System.out.println("\n=== Bâtiments exploités par la FDS ===");
+	
+	         for (Batiment batiment : service.listerBatiments("FDS")) {
+	             System.out.println(batiment);
+	         }
+            
+            
+        }; 
+        
     }
     
     

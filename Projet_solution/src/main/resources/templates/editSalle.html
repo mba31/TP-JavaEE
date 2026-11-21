@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une salle</title>
+</head>
+
+<body>
+
+<h1>Modifier une salle</h1>
+
+<form th:action="@{/salles/update/{numSalle}(numSalle=${salle.numSalle})}"
+      method="post">
+
+    <p>
+        <label>Numéro de salle :</label>
+        <input type="text" th:value="${salle.numSalle}" readonly>
+    </p>
+
+    <p>
+        <label>Capacité :</label>
+        <input type="number"
+               name="capacite"
+               th:value="${salle.capacite}"
+               min="0"
+               required>
+    </p>
+
+    <p>
+        <label>Type de salle :</label>
+        <select name="typeS" required>
+            <option th:each="type : ${types}"
+                    th:value="${type}"
+                    th:text="${type}"
+                    th:selected="${type == salle.typeS}">
+            </option>
+        </select>
+    </p>
+
+    <p>
+        <label>Accessibilité :</label>
+        <input type="text"
+               name="accessibilite"
+               th:value="${salle.accessibilite}">
+    </p>
+
+    <p>
+        <label>Étage :</label>
+        <input type="text"
+               name="etage"
+               th:value="${salle.etage}">
+    </p>
+
+    <p>
+        <label>Bâtiment :</label>
+        <select name="codeB" required>
+            <option th:each="batiment : ${batiments}"
+                    th:value="${batiment.codeB}"
+                    th:text="${batiment.codeB}"
+                    th:selected="${salle.batiment != null and batiment.codeB == salle.batiment.codeB}">
+            </option>
+        </select>
+    </p>
+
+    <button type="submit">Enregistrer</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/salles}">Retour à la liste</a>
+
+</body>
+</html>

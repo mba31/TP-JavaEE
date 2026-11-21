@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un campus</title>
+</head>
+
+<body>
+
+    <h1>Modifier un campus</h1>
+
+    <form th:action="@{/campus/update/{nomC}(nomC=${campus.nomC})}"
+          method="post">
+
+        <label>Nom du campus :</label>
+        <input type="text"
+               th:value="${campus.nomC}"
+               readonly>
+
+        <br><br>
+
+        <label>Ville :</label>
+        <input type="text"
+               name="ville"
+               th:value="${campus.ville}"
+               required>
+
+        <br><br>
+
+        <button type="submit">Enregistrer</button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/campus/listeCampus}">
+        Retour à la liste
+    </a>
+
+</body>
+</html>
