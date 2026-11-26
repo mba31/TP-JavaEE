@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une composante</title>
+</head>
+
+<body>
+
+<h1>Modifier une composante</h1>
+
+<form th:action="@{/composantes/update/{acronyme}(acronyme=${composante.acronyme})}"
+      method="post">
+
+    <p>
+        <label>Acronyme :</label>
+        <input type="text"
+               th:value="${composante.acronyme}"
+               readonly>
+    </p>
+
+    <p>
+        <label>Nom :</label>
+        <input type="text"
+               name="nom"
+               th:value="${composante.nom}"
+               required>
+    </p>
+
+    <p>
+        <label>Responsable :</label>
+        <input type="text"
+               name="responsable"
+               th:value="${composante.responsable}"
+               required>
+    </p>
+
+    <button type="submit">Enregistrer</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/composantes}">Retour à la liste</a>
+
+</body>
+</html>

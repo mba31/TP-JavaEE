@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une composante</title>
+</head>
+
+<body>
+
+<h1>Ajouter une composante</h1>
+
+<form th:action="@{/composantes/create}"
+      th:object="${composante}"
+      method="post">
+
+    <p>
+        <label>Acronyme :</label>
+        <input type="text"
+               th:field="*{acronyme}"
+               required>
+    </p>
+
+    <p>
+        <label>Nom :</label>
+        <input type="text"
+               th:field="*{nom}"
+               required>
+    </p>
+
+    <p>
+        <label>Responsable :</label>
+        <input type="text"
+               th:field="*{responsable}"
+               required>
+    </p>
+
+    <button type="submit">Ajouter</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/composantes}">Retour à la liste</a>
+
+</body>
+</html>

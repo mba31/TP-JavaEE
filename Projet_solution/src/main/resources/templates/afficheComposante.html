@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de la composante</title>
+</head>
+
+<body>
+
+<h1>Détails de la composante</h1>
+
+<p>
+    <strong>Acronyme :</strong>
+    <span th:text="${composante.acronyme}"></span>
+</p>
+
+<p>
+    <strong>Nom :</strong>
+    <span th:text="${composante.nom}"></span>
+</p>
+
+<p>
+    <strong>Responsable :</strong>
+    <span th:text="${composante.responsable}"></span>
+</p>
+
+<hr>
+
+<h2>Bâtiments exploités</h2>
+
+<p>
+    <strong>Nombre de bâtiments :</strong>
+    <span th:text="${#lists.size(batiments)}"></span>
+</p>
+
+<table border="1"
+       th:if="${not #lists.isEmpty(batiments)}">
+
+    <thead>
+        <tr>
+            <th>Code du bâtiment</th>
+            <th>Année de construction</th>
+            <th>Campus</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="batiment : ${batiments}">
+
+            <td>
+                <a th:href="@{/batiments/{codeB}(codeB=${batiment.codeB})}"
+                   th:text="${batiment.codeB}">
+                </a>
+            </td>
+
+            <td th:text="${batiment.anneeC}"></td>
+
+            <td th:text="${batiment.campus != null ? batiment.campus.nomC : 'Aucun'}"></td>
+
+        </tr>
+    </tbody>
+</table>
+
+<p th:if="${#lists.isEmpty(batiments)}">
+    Cette composante n'exploite actuellement aucun bâtiment.
+</p>
+
+<br>
+
+<a th:href="@{/composantes/edit/{acronyme}(acronyme=${composante.acronyme})}">
+    Modifier cette composante
+</a>
+
+<br><br>
+
+<a th:href="@{/composantes}">Retour à la liste</a>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des composantes</title>
+</head>
+
+<body>
+
+<h1>Liste des composantes</h1>
+
+<a th:href="@{/composantes/new}">+ Ajouter une composante</a>
+
+<br><br>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Acronyme</th>
+            <th>Nom</th>
+            <th>Responsable</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="composante : ${composantes}">
+
+            <td>
+                <a th:href="@{/composantes/{acronyme}(acronyme=${composante.acronyme})}"
+                   th:text="${composante.acronyme}">
+                </a>
+            </td>
+
+            <td th:text="${composante.nom}"></td>
+
+            <td th:text="${composante.responsable}"></td>
+
+            <td>
+                <a th:href="@{/composantes/edit/{acronyme}(acronyme=${composante.acronyme})}">
+                    Modifier
+                </a>
+
+                <form th:action="@{/composantes/delete/{acronyme}(acronyme=${composante.acronyme})}"
+                      method="post"
+                      style="display:inline"
+                      onsubmit="return confirm('Supprimer cette composante ?');">
+
+                    <button type="submit">Supprimer</button>
+                </form>
+            </td>
+
+        </tr>
+    </tbody>
+</table>
+
+<p th:if="${#lists.isEmpty(composantes)}">
+    Aucune composante enregistrée.
+</p>
+
+<br>
+
+<a th:href="@{/index}">Retour à l'accueil</a>
+
+</body>
+</html>
