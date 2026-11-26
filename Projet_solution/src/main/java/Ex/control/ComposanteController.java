@@ -9,14 +9,19 @@ import org.springframework.web.server.ResponseStatusException;
 import Ex.modele.Composante;
 import Ex.service.IComposanteService;
 
+import Ex.service.IBatimentService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 @Controller
 @RequestMapping("/composantes")
 public class ComposanteController {
 
     private final IComposanteService cs;
+    private final IBatimentService bs;
 
-    public ComposanteController(IComposanteService cs) {
+    public ComposanteController(IComposanteService cs, IBatimentService bs) {
         this.cs = cs;
+        this.bs = bs;
     }
 
     // READ : liste
@@ -43,6 +48,7 @@ public class ComposanteController {
         model.addAttribute("composante", composante);
         model.addAttribute("batiments",
                 cs.batimentsParComposante(acronyme));
+        model.addAttribute("tousLesBatiments", bs.findAll());
 
         return "afficheComposante";
     }
@@ -103,5 +109,28 @@ public class ComposanteController {
         cs.deleteComposante(acronyme);
 
         return "redirect:/composantes";
+    }
+    
+ // Associer un bâtiment à une composante
+    @PostMapping("/{acronyme}/associer")
+    public String associerBatiment(
+            @PathVariable("acronyme") String acronyme,
+            @RequestParam("codeB") String codeB) {
+
+        bs.associerComposante(codeB, acronyme);
+
+        return "redirect:/composantes/" + acronyme;
+    }
+
+
+    // Dissocier un bâtiment d'une composante
+    @PostMapping("/{acronyme}/dissocier/{codeB}")
+    public String dissocierBatiment(
+            @PathVariable("acronyme") String acronyme,
+            @PathVariable("codeB") String codeB) {
+
+        bs.dissocierComposante(codeB, acronyme);
+
+        return "redirect:/composantes/" + acronyme;
     }
 }

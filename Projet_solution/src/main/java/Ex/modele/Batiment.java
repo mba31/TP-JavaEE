@@ -76,7 +76,9 @@ public class Batiment {
 	}
 	
 	
-	
+	public List<Composante> getComposantes() {
+	    return composantes;
+	}
 	
 	
 }

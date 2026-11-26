@@ -22,4 +22,8 @@ public interface IBatimentService {
 	void updateBatiment(String codeB, int anneeC, String nomCampus);
 	
 	void deleteBatiment(String codeB);
+	
+	void associerComposante(String codeB, String acronyme);
+
+	void dissocierComposante(String codeB, String acronyme);
 }

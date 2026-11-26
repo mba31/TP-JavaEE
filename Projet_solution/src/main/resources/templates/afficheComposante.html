@@ -34,14 +34,14 @@
     <span th:text="${#lists.size(batiments)}"></span>
 </p>
 
-<table border="1"
-       th:if="${not #lists.isEmpty(batiments)}">
+<table border="1" th:if="${not #lists.isEmpty(batiments)}">
 
     <thead>
         <tr>
             <th>Code du bâtiment</th>
             <th>Année de construction</th>
             <th>Campus</th>
+            <th>Actions</th>
         </tr>
     </thead>
 
@@ -58,13 +58,47 @@
 
             <td th:text="${batiment.campus != null ? batiment.campus.nomC : 'Aucun'}"></td>
 
+            <td>
+                <form th:action="@{/composantes/{acronyme}/dissocier/{codeB}(acronyme=${composante.acronyme},codeB=${batiment.codeB})}"
+                      method="post"
+                      onsubmit="return confirm('Retirer ce bâtiment de la composante ?');">
+
+                    <button type="submit">Dissocier</button>
+                </form>
+            </td>
+
         </tr>
     </tbody>
+
 </table>
 
 <p th:if="${#lists.isEmpty(batiments)}">
     Cette composante n'exploite actuellement aucun bâtiment.
 </p>
+
+<hr>
+
+<h2>Associer un bâtiment</h2>
+
+<form th:action="@{/composantes/{acronyme}/associer(acronyme=${composante.acronyme})}"
+      method="post">
+
+    <label>Bâtiment :</label>
+
+    <select name="codeB" required>
+
+        <option value="">-- Sélectionner un bâtiment --</option>
+
+        <option th:each="batiment : ${tousLesBatiments}"
+                th:value="${batiment.codeB}"
+                th:text="${batiment.codeB}">
+        </option>
+
+    </select>
+
+    <button type="submit">Associer</button>
+
+</form>
 
 <br>
 

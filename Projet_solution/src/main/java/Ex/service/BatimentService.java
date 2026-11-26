@@ -14,16 +14,21 @@ import Ex.domain.CampusRepository;
 import java.util.List;
 import java.util.Optional;
 
+import Ex.modele.Composante;
+import Ex.domain.ComposanteRepository;
+
 @Service
 public class BatimentService implements IBatimentService {
 
 	private final BatimentRepository br;
 	private final CampusRepository cr;
+	private final ComposanteRepository compRepository;
 
     @Autowired
-    public BatimentService(BatimentRepository br, CampusRepository cr) {
+    public BatimentService(BatimentRepository br, CampusRepository cr, ComposanteRepository compRepository) {
         this.br = br;
         this.cr = cr;
+        this.compRepository = compRepository;
     }
 
     public List<Batiment> findAll() {
@@ -94,6 +99,45 @@ public class BatimentService implements IBatimentService {
 						"Le batiment '"+codeB+"' n'existe pas."));
 		br.delete(batiment);
 		
+	}
+
+	@Override
+	@Transactional
+	public void associerComposante(String codeB, String acronyme) {
+
+	    Batiment batiment = br.findById(codeB)
+	            .orElseThrow(() -> new ResponseStatusException(
+	                    HttpStatus.NOT_FOUND,
+	                    "Bâtiment introuvable."
+	            ));
+
+	    Composante composante = compRepository.findById(acronyme)
+	            .orElseThrow(() -> new ResponseStatusException(
+	                    HttpStatus.NOT_FOUND,
+	                    "Composante introuvable."
+	            ));
+
+	    boolean dejaAssociee = batiment.getComposantes()
+	            .stream()
+	            .anyMatch(c -> c.getAcronyme().equals(acronyme));
+
+	    if (!dejaAssociee) {
+	        batiment.getComposantes().add(composante);
+	    }
+	}
+
+	@Override
+	@Transactional
+	public void dissocierComposante(String codeB, String acronyme) {
+
+	    Batiment batiment = br.findById(codeB)
+	            .orElseThrow(() -> new ResponseStatusException(
+	                    HttpStatus.NOT_FOUND,
+	                    "Bâtiment introuvable."
+	            ));
+
+	    batiment.getComposantes()
+	            .removeIf(c -> c.getAcronyme().equals(acronyme));
 	}
 
 
