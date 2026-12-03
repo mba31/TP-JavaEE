@@ -1,17 +1,68 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Campus</title>
+    <meta charset="UTF-8">
+    <title>Détails du campus</title>
 </head>
 <body>
 
-<h2>Détails du campus</h2>
+<h1>Détails du campus</h1>
+
 <!-- ${campus.nomC} : appelle le getter getNomC() de Campus -->
-<p>Nom : <span th:text="${campus.nomC}"></span></p>
-<p>Localisation : <span th:text="${campus.ville}"></span></p>
-<p> Batiments :
-<p th:each="b:${campus.getBatiments()}" th:text="${b.getCodeB()}"></p></p>
-<a th:href="@{/}">Retour à l'Accueil</a>
+<p>
+    <strong>Nom :</strong>
+    <span th:text="${campus.nomC}"></span>
+</p>
+
+<p>
+    <strong>Ville :</strong>
+    <span th:text="${campus.ville}"></span>
+</p>
+
+<a th:href="@{/campus/edit/{nomC}(nomC=${campus.nomC})}">
+    <button type="button">Modifier</button>
+</a>
+
+<hr>
+
+<h2>Bâtiments du campus</h2>
+
+<p>
+    <strong>Nombre de bâtiments :</strong>
+    <span th:text="${#lists.size(campus.batiments)}"></span>
+</p>
+
+<table border="1" th:unless="${#lists.isEmpty(campus.batiments)}">
+    <thead>
+        <tr>
+            <th>Code du bâtiment</th>
+            <th>Année de construction</th>
+            <th>Nombre de salles</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="batiment : ${campus.batiments}">
+            <td>
+                <a th:href="@{/batiments/{codeB}(codeB=${batiment.codeB})}"
+                   th:text="${batiment.codeB}">
+                </a>
+            </td>
+            <td th:text="${batiment.anneeC}"></td>
+            <td th:text="${#lists.size(batiment.salles)}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<p th:if="${#lists.isEmpty(campus.batiments)}">
+    Aucun bâtiment enregistré sur ce campus.
+</p>
+
+<br>
+
+<a th:href="@{/campus/listeCampus}">Retour à la liste des campus</a>
+<br>
+<a th:href="@{/index}">Retour à l'accueil</a>
 
 </body>
 </html>

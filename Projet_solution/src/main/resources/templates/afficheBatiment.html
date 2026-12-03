@@ -22,7 +22,11 @@
 
     <p>
         <strong>Campus :</strong>
-        <span th:text="${batiment.campus != null ? batiment.campus.nomC : 'Aucun'}"></span>
+        <a th:if="${batiment.campus != null}"
+           th:href="@{/campus/{nomC}(nomC=${batiment.campus.nomC})}"
+           th:text="${batiment.campus.nomC}">
+        </a>
+        <span th:if="${batiment.campus == null}">Aucun</span>
     </p>
 
     <br>

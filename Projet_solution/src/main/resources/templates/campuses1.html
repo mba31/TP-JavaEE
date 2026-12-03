@@ -17,9 +17,13 @@
             </tr>
         </thead>
         <tbody>
-            <!-- Boucle sur la liste des salles -->
+            <!-- Boucle sur la liste des campus -->
 			<tr th:each="campus : ${campuses}">
-			    <td th:text="${campus.nomC}"></td>             
+			    <td>
+			        <a th:href="@{/campus/{nomC}(nomC=${campus.nomC})}"
+			           th:text="${campus.nomC}">
+			        </a>
+			    </td>
 			    <td th:text="${campus.ville}"></td>      
 			    <td> <p th:each="b:${campus.getBatiments()}" th:text="${b.getCodeB()}"></p></td>            
 				<td> <a th:href="@{/campus/edit/{nomC}(nomC=${campus.nomC})}">
