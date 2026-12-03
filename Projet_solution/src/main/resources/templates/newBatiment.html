@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Ajouter un bâtiment</title>
+    <style>
+        .erreur { color: red; margin-left: 8px; }
+    </style>
 </head>
 <body>
 
@@ -12,12 +15,14 @@
 
     <p>
         <label>Code du bâtiment :</label>
-        <input type="text" th:field="*{codeB}" required>
+        <input type="text" th:field="*{codeB}" maxlength="16" required>
+        <span class="erreur" th:if="${#fields.hasErrors('codeB')}" th:errors="*{codeB}"></span>
     </p>
 
     <p>
         <label>Année de construction :</label>
-        <input type="number" th:field="*{anneeC}" min="1800" required>
+        <input type="number" th:field="*{anneeC}" min="1800" max="2100" required>
+        <span class="erreur" th:if="${#fields.hasErrors('anneeC')}" th:errors="*{anneeC}"></span>
     </p>
 
     <p>
@@ -29,6 +34,7 @@
                     th:text="${campus.nomC}">
             </option>
         </select>
+        <span class="erreur" th:if="${#fields.hasErrors('campus.nomC')}" th:errors="*{campus.nomC}"></span>
     </p>
 
     <button type="submit">Ajouter</button>

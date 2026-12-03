@@ -1,50 +1,74 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-<title>Les Campus</title>
-<meta charset="UTF-8">
-</head>
-<body>
-    <h1>Liste des Campus</h1>
-   <table border="1">
-        <thead>
-            <tr>
-				<th>Nom du Campus</th>
-				<th>Ville</th>
-				<th>Bâtiments</th>
-				<th>Modifier</th>
-				<th>Supprimer</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Boucle sur la liste des campus -->
-			<tr th:each="campus : ${campuses}">
-			    <td>
-			        <a th:href="@{/campus/{nomC}(nomC=${campus.nomC})}"
-			           th:text="${campus.nomC}">
-			        </a>
-			    </td>
-			    <td th:text="${campus.ville}"></td>      
-			    <td> <p th:each="b:${campus.getBatiments()}" th:text="${b.getCodeB()}"></p></td>            
-				<td> <a th:href="@{/campus/edit/{nomC}(nomC=${campus.nomC})}">
-					<button type="button">Modifier</button>
-					</a>
-				</td>
-				<td>
 
-				<form th:action="@{/campus/delete/{nomC}(nomC=${campus.nomC})}" method="post">  
-				<input type="hidden" name="_method" value="delete"/>   
-				<button type="submit">Supprimer</button>
-				</form>
-						</td>
-					</tr>
-		</tbody>       
-    </table>
-    <br><br>
-    
- <form th:action="@{/campus/newCampus}" th:method="get"> 
-            <button type="submit">Ajouter un Campus</button>
-        </form>   
-    
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des campus</title>
+</head>
+
+<body>
+
+<h1>Liste des campus</h1>
+
+<a th:href="@{/campus/newCampus}"><button type="button">+ Ajouter un campus</button></a>
+
+<br><br>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nom du campus</th>
+            <th>Ville</th>
+            <th>Bâtiments</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <!-- Boucle sur la liste des campus -->
+        <tr th:each="campus : ${campuses}">
+
+            <td>
+                <a th:href="@{/campus/{nomC}(nomC=${campus.nomC})}"
+                   th:text="${campus.nomC}">
+                </a>
+            </td>
+
+            <td th:text="${campus.ville}"></td>
+
+            <td>
+                <p th:each="b : ${campus.batiments}">
+                    <a th:href="@{/batiments/{codeB}(codeB=${b.codeB})}"
+                       th:text="${b.codeB}">
+                    </a>
+                </p>
+            </td>
+
+            <td>
+                <a th:href="@{/campus/edit/{nomC}(nomC=${campus.nomC})}">
+                    <button type="button">Modifier</button>
+                </a>
+
+                <form th:action="@{/campus/delete/{nomC}(nomC=${campus.nomC})}"
+                      method="post"
+                      style="display:inline"
+                      onsubmit="return confirm('Supprimer ce campus ? Ses bâtiments seront aussi supprimés.');">
+
+                    <button type="submit">Supprimer</button>
+                </form>
+            </td>
+
+        </tr>
+    </tbody>
+</table>
+
+<p th:if="${#lists.isEmpty(campuses)}">
+    Aucun campus enregistré.
+</p>
+
+<br>
+
+<a th:href="@{/index}"><button type="button">Retour à l'accueil</button></a>
+
 </body>
 </html>

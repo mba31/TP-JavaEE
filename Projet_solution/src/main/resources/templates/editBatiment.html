@@ -3,34 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <title>Modifier un bâtiment</title>
+    <style>
+        .erreur { color: red; margin-left: 8px; }
+    </style>
 </head>
 <body>
 
 <h1>Modifier un bâtiment</h1>
 
 <form th:action="@{/batiments/update/{codeB}(codeB=${batiment.codeB})}"
+      th:object="${batiment}"
       method="post">
 
     <p>
         <label>Code du bâtiment :</label>
-        <input type="text" th:value="${batiment.codeB}" readonly>
+        <input type="text" th:field="*{codeB}" readonly>
+        <span class="erreur" th:if="${#fields.hasErrors('codeB')}" th:errors="*{codeB}"></span>
     </p>
 
     <p>
         <label>Année de construction :</label>
-        <input type="number" name="anneeC"
-               th:value="${batiment.anneeC}" required>
+        <input type="number" th:field="*{anneeC}" min="1800" max="2100" required>
+        <span class="erreur" th:if="${#fields.hasErrors('anneeC')}" th:errors="*{anneeC}"></span>
     </p>
 
     <p>
         <label>Campus :</label>
         <select name="nomCampus" required>
+            <option value="">-- Sélectionner un campus --</option>
             <option th:each="campus : ${campuses}"
                     th:value="${campus.nomC}"
                     th:text="${campus.nomC}"
                     th:selected="${batiment.campus != null and campus.nomC == batiment.campus.nomC}">
             </option>
         </select>
+        <span class="erreur" th:if="${erreurCampus != null}" th:text="${erreurCampus}"></span>
     </p>
 
     <button type="submit">Enregistrer</button>

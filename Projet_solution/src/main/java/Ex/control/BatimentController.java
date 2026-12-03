@@ -14,6 +14,9 @@ import Ex.modele.Batiment;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.validation.BindingResult;
+import jakarta.validation.Valid;
+import Ex.modele.Campus;
 
 import Ex.service.IComposanteService;
 
@@ -61,7 +64,31 @@ public class BatimentController {
     
 	 // CREATE : enregistrer un bâtiment
     @PostMapping("/create")
-    public String createBatiment(@ModelAttribute Batiment batiment) {
+    public String createBatiment(
+            @Valid @ModelAttribute("batiment") Batiment batiment,
+            BindingResult result,
+            Model model) {
+
+        // Règle métier : le code ne doit pas déjà exister
+        if (!result.hasFieldErrors("codeB")
+                && bs.batimentParCodeB(batiment.getCodeB()).isPresent()) {
+            result.rejectValue("codeB", "doublon", "Ce bâtiment existe déjà.");
+        }
+
+        // Un campus existant doit être choisi
+        String nomCampus = batiment.getCampus() != null ? batiment.getCampus().getNomC() : null;
+        if (nomCampus == null || nomCampus.isBlank()) {
+            result.rejectValue("campus.nomC", "obligatoire", "Veuillez sélectionner un campus.");
+        } else if (cs.campusParId(nomCampus).isEmpty()) {
+            result.rejectValue("campus.nomC", "introuvable", "Ce campus n'existe pas.");
+        }
+
+        // Erreurs : on réaffiche le formulaire avec les messages
+        if (result.hasErrors()) {
+            model.addAttribute("campuses", cs.findAll());
+            return "newBatiment";
+        }
+
         bs.createBatiemnt(batiment);
         return "redirect:/batiments";
     }
@@ -83,9 +110,30 @@ public class BatimentController {
 
     // UPDATE : enregistrer les modifications
     @PostMapping("/update/{codeB}")
-    public String updateBatiment(@PathVariable("codeB") String codeB, @RequestParam("anneeC") int anneeC, @RequestParam("nomCampus") String nomCampus) {
+    public String updateBatiment(
+            @PathVariable("codeB") String codeB,
+            @Valid @ModelAttribute("batiment") Batiment batiment,
+            BindingResult result,
+            @RequestParam(value = "nomCampus", required = false) String nomCampus,
+            Model model) {
 
-        bs.updateBatiment(codeB, anneeC, nomCampus);
+        // Un campus existant doit être choisi
+        boolean campusInvalide = nomCampus == null || nomCampus.isBlank()
+                || cs.campusParId(nomCampus).isEmpty();
+
+        // Erreurs : on réaffiche le formulaire avec les messages
+        if (result.hasErrors() || campusInvalide) {
+            if (campusInvalide) {
+                model.addAttribute("erreurCampus", "Veuillez sélectionner un campus existant.");
+            } else {
+                // pour garder le campus choisi sélectionné dans la liste
+                batiment.setCampus(new Campus(nomCampus, null));
+            }
+            model.addAttribute("campuses", cs.findAll());
+            return "editBatiment";
+        }
+
+        bs.updateBatiment(codeB, batiment.getAnneeC(), nomCampus);
 
         return "redirect:/batiments";
     }

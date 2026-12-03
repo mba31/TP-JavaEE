@@ -4,13 +4,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Composante {
 	@Id
+	@NotBlank(message = "L'acronyme est obligatoire.")
+	@Size(max = 8, message = "L'acronyme doit faire au plus 8 caractères.")
 	private String acronyme;
 	
+	@NotBlank(message = "Le nom est obligatoire.")
+	@Size(max = 50, message = "Le nom doit faire au plus 50 caractères.")
 	private String nom;
+	
+	@NotBlank(message = "Le responsable est obligatoire.")
+	@Size(max = 30, message = "Le responsable doit faire au plus 30 caractères.")
 	private String responsable;
 	
 	public Composante() {}

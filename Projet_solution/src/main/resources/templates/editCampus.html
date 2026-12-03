@@ -5,6 +5,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Modifier un campus</title>
+    <style>
+        .erreur { color: red; margin-left: 8px; }
+    </style>
 </head>
 
 <body>
@@ -12,20 +15,23 @@
     <h1>Modifier un campus</h1>
 
     <form th:action="@{/campus/update/{nomC}(nomC=${campus.nomC})}"
+          th:object="${campus}"
           method="post">
 
         <label>Nom du campus :</label>
         <input type="text"
-               th:value="${campus.nomC}"
+               th:field="*{nomC}"
                readonly>
+        <span class="erreur" th:if="${#fields.hasErrors('nomC')}" th:errors="*{nomC}"></span>
 
         <br><br>
 
         <label>Ville :</label>
         <input type="text"
-               name="ville"
-               th:value="${campus.ville}"
+               th:field="*{ville}"
+               maxlength="20"
                required>
+        <span class="erreur" th:if="${#fields.hasErrors('ville')}" th:errors="*{ville}"></span>
 
         <br><br>
 

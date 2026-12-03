@@ -10,6 +10,8 @@ import Ex.modele.Salle;
 import Ex.modele.TypeSalle;
 import Ex.service.ISalleService;
 import Ex.service.IBatimentService;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 
 @Controller
 @RequestMapping("/salles")
@@ -38,15 +40,33 @@ public class SalleController {
         salle.setBatiment(new Ex.modele.Batiment());
 
         model.addAttribute("salle", salle);
-        model.addAttribute("batiments", bs.findAll());
-        model.addAttribute("types", TypeSalle.values());
+        remplirListes(model);
 
         return "newSalle";
     }
 
     // CREATE : enregistrement
     @PostMapping("/create")
-    public String createSalle(@ModelAttribute Salle salle) {
+    public String createSalle(
+            @Valid @ModelAttribute("salle") Salle salle,
+            BindingResult result,
+            Model model) {
+
+        // Règle métier : le numéro de salle ne doit pas déjà exister
+        if (!result.hasFieldErrors("numSalle")
+                && ss.salleParId(salle.getNumSalle()).isPresent()) {
+            result.rejectValue("numSalle", "doublon", "Cette salle existe déjà.");
+        }
+
+        // Un bâtiment doit être choisi
+        verifierBatiment(salle, result);
+
+        // Erreurs : on réaffiche le formulaire avec les messages
+        if (result.hasErrors()) {
+            remplirListes(model);
+            return "newSalle";
+        }
+
         ss.createSalle(salle);
         return "redirect:/salles";
     }
@@ -64,8 +84,7 @@ public class SalleController {
                 ));
 
         model.addAttribute("salle", salle);
-        model.addAttribute("batiments", bs.findAll());
-        model.addAttribute("types", TypeSalle.values());
+        remplirListes(model);
 
         return "editSalle";
     }
@@ -74,15 +93,23 @@ public class SalleController {
     @PostMapping("/update/{numSalle}")
     public String updateSalle(
             @PathVariable("numSalle") String numSalle,
-            @RequestParam("capacite") int capacite,
-            @RequestParam("typeS") String typeS,
-            @RequestParam("accessibilite") String accessibilite,
-            @RequestParam("etage") String etage,
-            @RequestParam("codeB") String codeB) {
+            @Valid @ModelAttribute("salle") Salle salle,
+            BindingResult result,
+            Model model) {
+
+        // Un bâtiment doit être choisi
+        verifierBatiment(salle, result);
+
+        // Erreurs : on réaffiche le formulaire avec les messages
+        if (result.hasErrors()) {
+            remplirListes(model);
+            return "editSalle";
+        }
 
         ss.updateSalle(
-                numSalle, capacite, typeS,
-                accessibilite, etage, codeB
+                numSalle, salle.getCapacite(), salle.getTypeS().name(),
+                salle.getAccessibilite(), salle.getEtage(),
+                salle.getBatiment().getCodeB()
         );
 
         return "redirect:/salles";
@@ -95,5 +122,22 @@ public class SalleController {
 
         ss.deleteSalle(numSalle);
         return "redirect:/salles";
+    }
+
+    // Listes nécessaires aux formulaires (bâtiments et types de salle)
+    private void remplirListes(Model model) {
+        model.addAttribute("batiments", bs.findAll());
+        model.addAttribute("types", TypeSalle.values());
+    }
+
+    // Vérifie qu'un bâtiment existant a été sélectionné
+    private void verifierBatiment(Salle salle, BindingResult result) {
+        if (salle.getBatiment() == null
+                || salle.getBatiment().getCodeB() == null
+                || salle.getBatiment().getCodeB().isBlank()) {
+            result.rejectValue("batiment.codeB", "obligatoire", "Veuillez sélectionner un bâtiment.");
+        } else if (bs.batimentParCodeB(salle.getBatiment().getCodeB()).isEmpty()) {
+            result.rejectValue("batiment.codeB", "introuvable", "Ce bâtiment n'existe pas.");
+        }
     }
 }

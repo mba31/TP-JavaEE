@@ -4,13 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Batiment {
-	
+
 	@Id
+	@NotBlank(message = "Le code du bâtiment est obligatoire.")
+	@Size(max = 16, message = "Le code du bâtiment doit faire au plus 16 caractères.")
 	private String codeB;
-	
+
+	@Min(value = 1800, message = "L'année de construction doit être au moins 1800.")
+	@Max(value = 2100, message = "L'année de construction doit être au plus 2100.")
 	private int anneeC;
 	
 	@ManyToOne

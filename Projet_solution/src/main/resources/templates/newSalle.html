@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Ajouter une salle</title>
+    <style>
+        .erreur { color: red; margin-left: 8px; }
+    </style>
 </head>
 
 <body>
@@ -16,12 +19,14 @@
 
     <p>
         <label>Numéro de salle :</label>
-        <input type="text" th:field="*{numSalle}" required>
+        <input type="text" th:field="*{numSalle}" maxlength="16" required>
+        <span class="erreur" th:if="${#fields.hasErrors('numSalle')}" th:errors="*{numSalle}"></span>
     </p>
 
     <p>
         <label>Capacité :</label>
-        <input type="number" th:field="*{capacite}" min="0" required>
+        <input type="number" th:field="*{capacite}" min="1" max="2000" required>
+        <span class="erreur" th:if="${#fields.hasErrors('capacite')}" th:errors="*{capacite}"></span>
     </p>
 
     <p>
@@ -33,16 +38,23 @@
                     th:text="${type}">
             </option>
         </select>
+        <span class="erreur" th:if="${#fields.hasErrors('typeS')}" th:errors="*{typeS}"></span>
     </p>
 
     <p>
-        <label>Accessibilité :</label>
-        <input type="text" th:field="*{accessibilite}">
+        <label>Accessibilité PMR :</label>
+        <select th:field="*{accessibilite}" required>
+            <option value="">-- Sélectionner --</option>
+            <option value="oui">oui</option>
+            <option value="non">non</option>
+        </select>
+        <span class="erreur" th:if="${#fields.hasErrors('accessibilite')}" th:errors="*{accessibilite}"></span>
     </p>
 
     <p>
         <label>Étage :</label>
-        <input type="text" th:field="*{etage}">
+        <input type="text" th:field="*{etage}" maxlength="3" placeholder="rdc, 1, 2..." required>
+        <span class="erreur" th:if="${#fields.hasErrors('etage')}" th:errors="*{etage}"></span>
     </p>
 
     <p>
@@ -54,6 +66,7 @@
                     th:text="${batiment.codeB}">
             </option>
         </select>
+        <span class="erreur" th:if="${#fields.hasErrors('batiment.codeB')}" th:errors="*{batiment.codeB}"></span>
     </p>
 
     <button type="submit">Ajouter</button>

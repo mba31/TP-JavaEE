@@ -1,18 +1,31 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Ajouter un Campus</title>
+    <style>
+        .erreur { color: red; margin-left: 8px; }
+    </style>
 </head>
 <body>
 <h1>Ajouter un Nouveau Campus</h1>
 <form th:action="@{/campus/processNewCampus}" th:object="${campus}" method="post">
-    <label>Nom :</label>
-    <input type="text" th:field="*{nomC}" required />
-    <br/>
-    <label>Ville :</label>
-    <input type="text" th:field="*{ville}" required />
-    <br/>
+    <p>
+        <label>Nom :</label>
+        <input type="text" th:field="*{nomC}" maxlength="16" required />
+        <span class="erreur" th:if="${#fields.hasErrors('nomC')}" th:errors="*{nomC}"></span>
+    </p>
+    <p>
+        <label>Ville :</label>
+        <input type="text" th:field="*{ville}" maxlength="20" required />
+        <span class="erreur" th:if="${#fields.hasErrors('ville')}" th:errors="*{ville}"></span>
+    </p>
     <button type="submit">Ajouter</button>
 </form>
+
+<br>
+
+<a th:href="@{/campus/listeCampus}">Retour à la liste</a>
+
 </body>
 </html>

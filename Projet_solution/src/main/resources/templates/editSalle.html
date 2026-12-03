@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Modifier une salle</title>
+    <style>
+        .erreur { color: red; margin-left: 8px; }
+    </style>
 </head>
 
 <body>
@@ -11,56 +14,56 @@
 <h1>Modifier une salle</h1>
 
 <form th:action="@{/salles/update/{numSalle}(numSalle=${salle.numSalle})}"
+      th:object="${salle}"
       method="post">
 
     <p>
         <label>Numéro de salle :</label>
-        <input type="text" th:value="${salle.numSalle}" readonly>
+        <input type="text" th:field="*{numSalle}" readonly>
+        <span class="erreur" th:if="${#fields.hasErrors('numSalle')}" th:errors="*{numSalle}"></span>
     </p>
 
     <p>
         <label>Capacité :</label>
-        <input type="number"
-               name="capacite"
-               th:value="${salle.capacite}"
-               min="0"
-               required>
+        <input type="number" th:field="*{capacite}" min="1" max="2000" required>
+        <span class="erreur" th:if="${#fields.hasErrors('capacite')}" th:errors="*{capacite}"></span>
     </p>
 
     <p>
         <label>Type de salle :</label>
-        <select name="typeS" required>
+        <select th:field="*{typeS}" required>
             <option th:each="type : ${types}"
                     th:value="${type}"
-                    th:text="${type}"
-                    th:selected="${type == salle.typeS}">
+                    th:text="${type}">
             </option>
         </select>
+        <span class="erreur" th:if="${#fields.hasErrors('typeS')}" th:errors="*{typeS}"></span>
     </p>
 
     <p>
-        <label>Accessibilité :</label>
-        <input type="text"
-               name="accessibilite"
-               th:value="${salle.accessibilite}">
+        <label>Accessibilité PMR :</label>
+        <select th:field="*{accessibilite}" required>
+            <option value="oui">oui</option>
+            <option value="non">non</option>
+        </select>
+        <span class="erreur" th:if="${#fields.hasErrors('accessibilite')}" th:errors="*{accessibilite}"></span>
     </p>
 
     <p>
         <label>Étage :</label>
-        <input type="text"
-               name="etage"
-               th:value="${salle.etage}">
+        <input type="text" th:field="*{etage}" maxlength="3" placeholder="rdc, 1, 2..." required>
+        <span class="erreur" th:if="${#fields.hasErrors('etage')}" th:errors="*{etage}"></span>
     </p>
 
     <p>
         <label>Bâtiment :</label>
-        <select name="codeB" required>
+        <select th:field="*{batiment.codeB}" required>
             <option th:each="batiment : ${batiments}"
                     th:value="${batiment.codeB}"
-                    th:text="${batiment.codeB}"
-                    th:selected="${salle.batiment != null and batiment.codeB == salle.batiment.codeB}">
+                    th:text="${batiment.codeB}">
             </option>
         </select>
+        <span class="erreur" th:if="${#fields.hasErrors('batiment.codeB')}" th:errors="*{batiment.codeB}"></span>
     </p>
 
     <button type="submit">Enregistrer</button>

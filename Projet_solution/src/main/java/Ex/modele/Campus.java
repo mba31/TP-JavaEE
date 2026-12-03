@@ -4,13 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Campus {
-	
+
 	@Id
+	@NotBlank(message = "Le nom du campus est obligatoire.")
+	@Size(max = 16, message = "Le nom du campus doit faire au plus 16 caractères.")
 	private String nomC;
-	
+
+	@NotBlank(message = "La ville est obligatoire.")
+	@Size(max = 20, message = "La ville doit faire au plus 20 caractères.")
 	private String ville;
 	
 	@OneToMany(fetch = FetchType.LAZY, mappedBy="campus", cascade = CascadeType.REMOVE)

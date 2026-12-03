@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Ajouter une composante</title>
+    <style>
+        .erreur { color: red; margin-left: 8px; }
+    </style>
 </head>
 
 <body>
@@ -20,6 +23,7 @@
                th:field="*{acronyme}"
                maxlength="8"
                required>
+        <span class="erreur" th:if="${#fields.hasErrors('acronyme')}" th:errors="*{acronyme}"></span>
     </p>
 
     <p>
@@ -28,6 +32,7 @@
                th:field="*{nom}"
                maxlength="50"
                required>
+        <span class="erreur" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
     </p>
 
     <p>
@@ -36,6 +41,7 @@
                th:field="*{responsable}"
                maxlength="30"
                required>
+        <span class="erreur" th:if="${#fields.hasErrors('responsable')}" th:errors="*{responsable}"></span>
     </p>
 
     <button type="submit">Ajouter</button>

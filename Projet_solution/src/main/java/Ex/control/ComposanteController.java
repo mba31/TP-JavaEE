@@ -10,7 +10,8 @@ import Ex.modele.Composante;
 import Ex.service.IComposanteService;
 
 import Ex.service.IBatimentService;
-import org.springframework.web.bind.annotation.RequestParam;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 
 @Controller
 @RequestMapping("/composantes")
@@ -65,7 +66,19 @@ public class ComposanteController {
     // CREATE : enregistrement
     @PostMapping("/create")
     public String createComposante(
-            @ModelAttribute Composante composante) {
+            @Valid @ModelAttribute("composante") Composante composante,
+            BindingResult result) {
+
+        // Règle métier : l'acronyme ne doit pas déjà exister
+        if (!result.hasFieldErrors("acronyme")
+                && cs.composanteParId(composante.getAcronyme()).isPresent()) {
+            result.rejectValue("acronyme", "doublon", "Cette composante existe déjà.");
+        }
+
+        // Erreurs de validation : on réaffiche le formulaire
+        if (result.hasErrors()) {
+            return "newComposante";
+        }
 
         cs.createComposante(composante);
 
@@ -93,10 +106,15 @@ public class ComposanteController {
     @PostMapping("/update/{acronyme}")
     public String updateComposante(
             @PathVariable("acronyme") String acronyme,
-            @RequestParam("nom") String nom,
-            @RequestParam("responsable") String responsable) {
+            @Valid @ModelAttribute("composante") Composante composante,
+            BindingResult result) {
 
-        cs.updateComposante(acronyme, nom, responsable);
+        // Erreurs de validation : on réaffiche le formulaire
+        if (result.hasErrors()) {
+            return "editComposante";
+        }
+
+        cs.updateComposante(acronyme, composante.getNom(), composante.getResponsable());
 
         return "redirect:/composantes";
     }

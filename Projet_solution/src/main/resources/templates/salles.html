@@ -10,7 +10,7 @@
 
 <h1>Liste des salles</h1>
 
-<a th:href="@{/salles/new}">+ Ajouter une salle</a>
+<a th:href="@{/salles/new}"><button type="button">+ Ajouter une salle</button></a>
 
 <br><br>
 
@@ -56,9 +56,13 @@
     </tbody>
 </table>
 
+<p th:if="${#lists.isEmpty(salles)}">
+    Aucune salle enregistrée.
+</p>
+
 <br>
 
-<a th:href="@{/index}">Retour à l'accueil</a>
+<a th:href="@{/index}"><button type="button">Retour à l'accueil</button></a>
 
 </body>
 </html>

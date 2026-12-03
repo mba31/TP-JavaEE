@@ -10,7 +10,7 @@
 
     <h1>Liste des bâtiments</h1>
 	
-	<a th:href="@{/batiments/new}">+ Ajouter un bâtiment</a>
+	<a th:href="@{/batiments/new}"><button type="button">+ Ajouter un bâtiment</button></a>
 	<br><br>
 
     <table border="1">
@@ -57,9 +57,13 @@
         </tbody>
     </table>
 
+<p th:if="${#lists.isEmpty(batiments)}">
+    Aucun bâtiment enregistré.
+</p>
+
     <br>
 
-    <a th:href="@{/index}">Retour à l'accueil</a>
+    <a th:href="@{/index}"><button type="button">Retour à l'accueil</button></a>
 
 </body>
 </html>

@@ -10,7 +10,7 @@
 
 <h1>Liste des composantes</h1>
 
-<a th:href="@{/composantes/new}">+ Ajouter une composante</a>
+<a th:href="@{/composantes/new}"><button type="button">+ Ajouter une composante</button></a>
 
 <br><br>
 
@@ -39,7 +39,7 @@
 
             <td>
                 <a th:href="@{/composantes/edit/{acronyme}(acronyme=${composante.acronyme})}">
-                    Modifier
+                    <button type="button">Modifier</button>
                 </a>
 
                 <form th:action="@{/composantes/delete/{acronyme}(acronyme=${composante.acronyme})}"
@@ -61,7 +61,7 @@
 
 <br>
 
-<a th:href="@{/index}">Retour à l'accueil</a>
+<a th:href="@{/index}"><button type="button">Retour à l'accueil</button></a>
 
 </body>
 </html>

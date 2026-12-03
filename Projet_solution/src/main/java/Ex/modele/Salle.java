@@ -1,21 +1,31 @@
 package Ex.modele;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Salle {
 	@Id
 	@Column(name = "numS")
+	@NotBlank(message = "Le numéro de salle est obligatoire.")
+	@Size(max = 16, message = "Le numéro de salle doit faire au plus 16 caractères.")
 	private String numSalle;
-	
+
+	@Min(value = 1, message = "La capacité doit être d'au moins 1 place.")
+	@Max(value = 2000, message = "La capacité ne peut pas dépasser 2000 places.")
 	private int capacite;
-	
+
+	@NotNull(message = "Le type de salle est obligatoire.")
 	@Enumerated(EnumType.STRING)
 	private TypeSalle typeS;
-	
+
 	@Column(name = "acces")
+	@NotBlank(message = "L'accessibilité est obligatoire.")
+	@Pattern(regexp = "oui|non", message = "L'accessibilité doit être « oui » ou « non ».")
 	private String accessibilite;
-	
+
+	@NotBlank(message = "L'étage est obligatoire.")
+	@Size(max = 3, message = "L'étage doit faire au plus 3 caractères (ex : rdc, 1, 2).")
 	private String etage;
 	
 	@ManyToOne

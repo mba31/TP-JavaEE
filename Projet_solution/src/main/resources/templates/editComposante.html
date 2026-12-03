@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Modifier une composante</title>
+    <style>
+        .erreur { color: red; margin-left: 8px; }
+    </style>
 </head>
 
 <body>
@@ -11,31 +14,33 @@
 <h1>Modifier une composante</h1>
 
 <form th:action="@{/composantes/update/{acronyme}(acronyme=${composante.acronyme})}"
+      th:object="${composante}"
       method="post">
 
     <p>
         <label>Acronyme :</label>
         <input type="text"
-               th:value="${composante.acronyme}"
+               th:field="*{acronyme}"
                readonly>
+        <span class="erreur" th:if="${#fields.hasErrors('acronyme')}" th:errors="*{acronyme}"></span>
     </p>
 
     <p>
         <label>Nom :</label>
         <input type="text"
-               name="nom"
-               th:value="${composante.nom}"
+               th:field="*{nom}"
                maxlength="50"
                required>
+        <span class="erreur" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
     </p>
 
     <p>
         <label>Responsable :</label>
         <input type="text"
-               name="responsable"
-               th:value="${composante.responsable}"
+               th:field="*{responsable}"
                maxlength="30"
                required>
+        <span class="erreur" th:if="${#fields.hasErrors('responsable')}" th:errors="*{responsable}"></span>
     </p>
 
     <button type="submit">Enregistrer</button>

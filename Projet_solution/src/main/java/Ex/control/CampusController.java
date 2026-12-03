@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import Ex.erreurs.CampusNotFoundException;
 import Ex.modele.Campus;
 import Ex.service.ICampusService;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 
 
 @Controller
@@ -49,9 +51,24 @@ public class CampusController {
     } 
 	
 	@PostMapping(value = "/processNewCampus")
-	public String createCampus(@ModelAttribute("newCampus") Campus campus) {
+	public String createCampus(
+			@Valid @ModelAttribute("campus") Campus campus,
+			BindingResult result) {
+
+		// Règle métier : le nom ne doit pas déjà exister
+		// (sinon save() écraserait silencieusement le campus existant)
+		if (!result.hasFieldErrors("nomC")
+				&& cs.campusParId(campus.getNomC()).isPresent()) {
+			result.rejectValue("nomC", "doublon", "Ce campus existe déjà.");
+		}
+
+		// Erreurs : on réaffiche le formulaire avec les messages
+		if (result.hasErrors()) {
+			return "newCampus";
+		}
+
 		cs.createCampus(campus);
-		return "redirect:/campus/listeCampus"; 
+		return "redirect:/campus/listeCampus";
 	}
 	
 	@PostMapping("/delete/{nomC}") 
@@ -70,8 +87,17 @@ public class CampusController {
 	}
 	
 	@PostMapping("/update/{nomC}")
-	public String updateCampus(@PathVariable("nomC") String nomC, @RequestParam("ville") String ville) {
-		cs.updateCampus(nomC,  ville);
+	public String updateCampus(
+			@PathVariable("nomC") String nomC,
+			@Valid @ModelAttribute("campus") Campus campus,
+			BindingResult result) {
+
+		// Erreurs : on réaffiche le formulaire avec les messages
+		if (result.hasErrors()) {
+			return "editCampus";
+		}
+
+		cs.updateCampus(nomC, campus.getVille());
 		return "redirect:/campus/listeCampus";
 	}
 	
