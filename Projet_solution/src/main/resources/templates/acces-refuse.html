@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Accès refusé</title>
+    <style>
+        .erreur { color: red; }
+    </style>
+</head>
+<body>
+
+<h1 class="erreur">⛔ Accès refusé</h1>
+
+<p>
+    Vous êtes connecté en tant que <strong sec:authentication="name"></strong>
+    (<span th:each="autorite : ${#authentication.authorities}"
+           th:text="${#strings.substringAfter(autorite.authority, 'ROLE_')}"></span>).
+</p>
+
+<p class="erreur">
+    Votre rôle ne permet pas d'effectuer cette action.
+</p>
+
+<button type="button" onclick="history.back()">← Retour</button>
+<a th:href="@{/index}"><button type="button">Accueil</button></a>
+
+</body>
+</html>
