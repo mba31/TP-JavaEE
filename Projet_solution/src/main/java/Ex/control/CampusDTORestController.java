@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import Ex.domain.CampusRepository;
 import Ex.dto.dto.CampusDTO;
 import Ex.dto.mapper.ICampusMapper;
-
+import org.springframework.beans.factory.annotation.Qualifier;
 
 @RestController
 @RequestMapping("/sites")
@@ -21,8 +21,9 @@ public class CampusDTORestController {
 
     @Autowired
     public CampusDTORestController(
-            ICampusMapper mapstructMapper,
-            CampusRepository cpRepository    ) {
+            @Qualifier("campusMapper") ICampusMapper mapstructMapper,
+            CampusRepository cpRepository) {
+
         this.mapstructMapper = mapstructMapper;
         this.cpRepository = cpRepository;
     }

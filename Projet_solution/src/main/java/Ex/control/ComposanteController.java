@@ -25,12 +25,12 @@ public class ComposanteController {
     }
 
     // READ : liste
-    @GetMapping
+    @GetMapping({"", "/"})
     public String listeComposantes(Model model) {
 
         model.addAttribute("composantes", cs.findAll());
 
-        return "composantes";
+        return "composantes"; 
     }
 
     // READ : détails

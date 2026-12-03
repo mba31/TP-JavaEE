@@ -40,7 +40,7 @@
 
             <td>
                 <a th:href="@{/salles/edit/{numSalle}(numSalle=${salle.numSalle})}">
-                    Modifier
+                    <button type="button">Modifier</button>
                 </a>
 
                 <form th:action="@{/salles/delete/{numSalle}(numSalle=${salle.numSalle})}"
