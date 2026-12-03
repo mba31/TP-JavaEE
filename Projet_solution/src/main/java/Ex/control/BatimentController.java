@@ -15,16 +15,20 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
 
+import Ex.service.IComposanteService;
+
 @Controller
 @RequestMapping("/batiments")
 public class BatimentController {
 
     private final IBatimentService bs;
     private final ICampusService cs;
+    private final IComposanteService compS;
 
-    public BatimentController(IBatimentService bs, ICampusService cs) {
+    public BatimentController(IBatimentService bs, ICampusService cs, IComposanteService compS) {
         this.bs = bs;
         this.cs = cs;
+        this.compS = compS;
     }
 
     @GetMapping
@@ -43,7 +47,8 @@ public class BatimentController {
     					 "Le batiment '" + codeB + "' n'existe pas."));
     	 model.addAttribute("batiment", batiment);
     	 model.addAttribute("capaciteTotale", bs.capaciteTotale(codeB));
-    	 return "afficheBatiment";
+    	 model.addAttribute("toutesLesComposantes", compS.findAll());
+         return "afficheBatiment";
     }
     
     // CREATE : afficher le formulaire
@@ -91,8 +96,19 @@ public class BatimentController {
         bs.deleteBatiment(codeB);
         return "redirect:/batiments";
     }
-    
-    
-    
-    
+
+    // Associer une composante à un bâtiment
+    @PostMapping("/{codeB}/associer")
+    public String associerComposante(@PathVariable("codeB") String codeB, @RequestParam("acronyme") String acronyme) {
+        bs.associerComposante(codeB, acronyme);
+        return "redirect:/batiments/" + codeB;
+    }
+
+    // Dissocier une composante d'un bâtiment
+    @PostMapping("/{codeB}/dissocier/{acronyme}")
+    public String dissocierComposante(@PathVariable("codeB") String codeB, @PathVariable("acronyme") String acronyme) {
+        bs.dissocierComposante(codeB, acronyme);
+        return "redirect:/batiments/" + codeB;
+    }
+
 }

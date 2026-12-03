@@ -65,6 +65,75 @@
 	    <span th:text="${capaciteTotale}"></span> places
 	</p>
 	
+		<hr>
+
+	<h2>Composantes exploitant ce bâtiment</h2>
+
+	<table border="1">
+	    <thead>
+	        <tr>
+	            <th>Acronyme</th>
+	            <th>Nom</th>
+	            <th>Responsable</th>
+	            <th>Actions</th>
+	        </tr>
+	    </thead>
+
+	    <tbody>
+	        <tr th:each="composante : ${batiment.composantes}">
+
+	            <td>
+	                <a th:href="@{/composantes/{acronyme}(acronyme=${composante.acronyme})}"
+	                   th:text="${composante.acronyme}">
+	                </a>
+	            </td>
+
+	            <td th:text="${composante.nom}"></td>
+
+	            <td th:text="${composante.responsable}"></td>
+
+	            <td>
+	                <form th:action="@{/batiments/{codeB}/dissocier/{acronyme}(codeB=${batiment.codeB},acronyme=${composante.acronyme})}"
+	                      method="post"
+	                      onsubmit="return confirm('Retirer cette composante du bâtiment ?');">
+	                    <button type="submit">Dissocier</button>
+	                </form>
+	            </td>
+
+	        </tr>
+	    </tbody>
+	</table>
+
+	<p th:if="${#lists.isEmpty(batiment.composantes)}">
+	    Aucune composante n'exploite actuellement ce bâtiment.
+	</p>
+
+	<br>
+
+		<h2>Associer une composante</h2>
+
+	<form th:action="@{/batiments/{codeB}/associer(codeB=${batiment.codeB})}"
+	      method="post">
+
+	    <label>Composante :</label>
+
+	    <select name="acronyme" required>
+
+	        <option value="">-- Sélectionner une composante --</option>
+
+	        <option th:each="composante : ${toutesLesComposantes}"
+	                th:value="${composante.acronyme}"
+	                th:text="${composante.acronyme + ' - ' + composante.nom}">
+	        </option>
+
+	    </select>
+
+	    <button type="submit">Associer</button>
+
+	</form>
+
+	<hr>
+	
     <a th:href="@{/batiments}">Retour à la liste des bâtiments</a>
 
 </body>
