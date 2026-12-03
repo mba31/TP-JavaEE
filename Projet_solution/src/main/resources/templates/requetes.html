@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Requêtes et statistiques</title>
+</head>
+<body>
+
+<h1>Requêtes et statistiques</h1>
+
+<!-- ===================== REQUÊTES GÉNÉRALES ===================== -->
+<h2>Requêtes générales</h2>
+
+<h3>1. Nombre de bâtiments par campus</h3>
+<table border="1">
+    <thead>
+        <tr><th>Campus</th><th>Nombre de bâtiments</th></tr>
+    </thead>
+    <tbody>
+        <tr th:each="ligne : ${batimentsParCampus}">
+            <td th:text="${ligne[0]}"></td>
+            <td th:text="${ligne[1]}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>2. Nombre de salles par campus</h3>
+<table border="1">
+    <thead>
+        <tr><th>Campus</th><th>Nombre de salles</th></tr>
+    </thead>
+    <tbody>
+        <tr th:each="ligne : ${sallesParCampus}">
+            <td th:text="${ligne[0]}"></td>
+            <td th:text="${ligne[1]}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3. Salles de TD accessibles PMR (moins de 40 places) à Montpellier</h3>
+<p>
+    <strong th:text="${nbSallesTdPmr}"></strong> salle(s)
+</p>
+
+<h3>4. Amphithéâtres de Triolet (80 places ou plus)</h3>
+<table border="1" th:unless="${#lists.isEmpty(amphisTriolet)}">
+    <thead>
+        <tr><th>Salle</th><th>Capacité</th><th>Bâtiment</th></tr>
+    </thead>
+    <tbody>
+        <tr th:each="salle : ${amphisTriolet}">
+            <td th:text="${salle.numSalle}"></td>
+            <td th:text="${salle.capacite}"></td>
+            <td th:text="${salle.batiment.codeB}"></td>
+        </tr>
+    </tbody>
+</table>
+<p th:if="${#lists.isEmpty(amphisTriolet)}">Aucun amphithéâtre trouvé.</p>
+
+<hr>
+
+<hr>
+
+<!-- ===================== REQUÊTES PAR CAMPUS ===================== -->
+<h2>Requêtes sur un campus</h2>
+
+<form th:action="@{/requetes}" method="get">
+    <label>Campus :</label>
+    <select name="nomC" required>
+        <option value="">-- Sélectionner un campus --</option>
+        <option th:each="campus : ${tousLesCampus}"
+                th:value="${campus.nomC}"
+                th:text="${campus.nomC}"
+                th:selected="${campus.nomC == nomC}">
+        </option>
+    </select>
+    <button type="submit">Afficher</button>
+</form>
+
+<div th:if="${nomC != null}">
+
+    <h3>5. Capacité totale du campus <span th:text="${nomC}"></span></h3>
+    <p><strong th:text="${capaciteCampus ?: 0}"></strong> places</p>
+
+    <h3>6. Nombre de groupes de 30 étudiants accueillables</h3>
+    <p><strong th:text="${groupesCampus}"></strong> groupe(s)</p>
+
+    <h3>7. Nombre de groupes de 30 en cours magistral (amphi + salle de cours)</h3>
+    <p><strong th:text="${groupesCoursCampus}"></strong> groupe(s)</p>
+
+    <h3>8. Salles accessibles PMR (30 places ou plus)</h3>
+    <table border="1" th:unless="${#lists.isEmpty(sallesPmrCampus)}">
+        <thead>
+            <tr><th>Salle</th><th>Capacité</th><th>Type</th><th>Bâtiment</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="salle : ${sallesPmrCampus}">
+                <td th:text="${salle.numSalle}"></td>
+                <td th:text="${salle.capacite}"></td>
+                <td th:text="${salle.typeS}"></td>
+                <td th:text="${salle.batiment.codeB}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(sallesPmrCampus)}">Aucune salle trouvée.</p>
+
+</div>
+
+<hr>
+
+<!-- ===================== REQUÊTES PAR BÂTIMENT ===================== -->
+<h2>Requêtes sur un bâtiment</h2>
+
+<form th:action="@{/requetes}" method="get">
+    <label>Bâtiment :</label>
+    <select name="codeB" required>
+        <option value="">-- Sélectionner un bâtiment --</option>
+        <option th:each="batiment : ${tousLesBatiments}"
+                th:value="${batiment.codeB}"
+                th:text="${batiment.codeB}"
+                th:selected="${batiment.codeB == codeB}">
+        </option>
+    </select>
+    <button type="submit">Afficher</button>
+</form>
+
+<div th:if="${codeB != null}">
+
+    <h3>9. Capacité totale du bâtiment <span th:text="${codeB}"></span></h3>
+    <p><strong th:text="${capaciteBatiment ?: 0}"></strong> places</p>
+
+    <h3>10. Nombre de groupes de 30 étudiants accueillables</h3>
+    <p><strong th:text="${groupesBatiment}"></strong> groupe(s)</p>
+
+    <h3>11. Nombre de groupes de 30 en cours magistral (amphi + salle de cours)</h3>
+    <p><strong th:text="${groupesCoursBatiment}"></strong> groupe(s)</p>
+
+</div>
+
+<hr>
+
+<!-- ===================== REQUÊTES PAR COMPOSANTE ===================== -->
+<h2>Requêtes sur une composante</h2>
+
+<form th:action="@{/requetes}" method="get">
+    <label>Composante :</label>
+    <select name="acronyme" required>
+        <option value="">-- Sélectionner une composante --</option>
+        <option th:each="composante : ${toutesLesComposantes}"
+                th:value="${composante.acronyme}"
+                th:text="${composante.acronyme + ' - ' + composante.nom}"
+                th:selected="${composante.acronyme == acronyme}">
+        </option>
+    </select>
+    <button type="submit">Afficher</button>
+</form>
+
+<div th:if="${acronyme != null}">
+
+    <h3>12. Nombre de salles exploitées par <span th:text="${acronyme}"></span></h3>
+    <p><strong th:text="${nbSallesComposante}"></strong> salle(s)</p>
+
+    <h3>13. Capacité totale (places assises)</h3>
+    <p><strong th:text="${capaciteComposante}"></strong> places</p>
+
+    <h3>14. Répartition des salles par type</h3>
+    <table border="1" th:unless="${#lists.isEmpty(sallesParType)}">
+        <thead>
+            <tr><th>Type</th><th>Nombre</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="ligne : ${sallesParType}">
+                <td th:text="${ligne[0]}"></td>
+                <td th:text="${ligne[1]}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(sallesParType)}">Aucune salle.</p>
+
+    <h3>15. Salles accessibles PMR</h3>
+    <table border="1" th:unless="${#lists.isEmpty(sallesPmrComposante)}">
+        <thead>
+            <tr><th>Salle</th><th>Capacité</th><th>Type</th><th>Bâtiment</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="salle : ${sallesPmrComposante}">
+                <td th:text="${salle.numSalle}"></td>
+                <td th:text="${salle.capacite}"></td>
+                <td th:text="${salle.typeS}"></td>
+                <td th:text="${salle.batiment.codeB}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(sallesPmrComposante)}">Aucune salle accessible.</p>
+
+    <h3>16. Toutes les salles exploitées</h3>
+    <table border="1" th:unless="${#lists.isEmpty(sallesComposante)}">
+        <thead>
+            <tr><th>Salle</th><th>Capacité</th><th>Type</th><th>Étage</th><th>Bâtiment</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="salle : ${sallesComposante}">
+                <td th:text="${salle.numSalle}"></td>
+                <td th:text="${salle.capacite}"></td>
+                <td th:text="${salle.typeS}"></td>
+                <td th:text="${salle.etage}"></td>
+                <td th:text="${salle.batiment.codeB}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(sallesComposante)}">Aucune salle.</p>
+
+</div>
+
+<hr>
+
+<a th:href="@{/index}">Retour à l'accueil</a>
+
+</body>
+</html>

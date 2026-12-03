@@ -15,6 +15,6 @@ public interface SalleRepository extends JpaRepository<Salle, String> {
 			nativeQuery = true)
 			List<Salle> findAllOrderByBatiment();
 	
-	@Query(value = "SELECT s FROM Salle s WHERE s.typeS = 'td' AND s.batiment.codeB = 'triolet_36'")
+	@Query(value = "SELECT s FROM Salle s WHERE s.typeS = 'td' AND s.batiment.codeB = 'triolet_b36'")
 		List<Salle> sallesTdBatiment36();
 }
