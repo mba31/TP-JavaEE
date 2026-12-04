@@ -34,7 +34,7 @@ public class SecurityConfig {
                 // 1. Ressources statiques et page d'erreur interne : accessibles sans connexion
                 //    (sinon /error et /favicon.ico sont mémorisés comme « page demandée »
                 //     et l'utilisateur y est renvoyé après sa connexion)
-                .requestMatchers("/images/**", "/favicon.ico", "/error").permitAll()
+                .requestMatchers("/images/**", "/favicon.ico", "/error", "/acces-refuse").permitAll()
 
                 // 2. Suppression : ADMIN uniquement
                 .requestMatchers("/*/delete/**").hasRole(ADMIN)
@@ -61,15 +61,21 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
             )
 
-            // Connexion par formulaire (page par défaut de Spring pour l'instant)
+            // Connexion par formulaire, avec notre propre page (LoginController + login.html)
             .formLogin(form -> form
+                .loginPage("/login")              // GET /login : notre page ; POST /login : traité par Spring
                 .defaultSuccessUrl("/index")      // après connexion, vers l'accueil
                 .permitAll()
             )
 
-            // Déconnexion (retour par défaut vers /login?logout)
+            // Déconnexion (retour vers /login?logout, géré par notre page de connexion)
             .logout(logout -> logout
                 .permitAll()
+            )
+
+            // Action interdite pour le rôle : afficher notre page au lieu d'une erreur 403 brute
+            .exceptionHandling(exception -> exception
+                .accessDeniedPage("/acces-refuse")
             );
 
         return http.build();

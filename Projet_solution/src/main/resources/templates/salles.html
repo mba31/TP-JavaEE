@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -8,9 +9,12 @@
 
 <body>
 
+<div th:replace="~{fragments/entete :: entete}"></div>
+
+
 <h1>Liste des salles</h1>
 
-<a th:href="@{/salles/new}"><button type="button">+ Ajouter une salle</button></a>
+<a th:href="@{/salles/new}" sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')"><button type="button">+ Ajouter une salle</button></a>
 
 <br><br>
 
@@ -23,7 +27,7 @@
             <th>Accessibilité</th>
             <th>Étage</th>
             <th>Bâtiment</th>
-            <th>Actions</th>
+            <th sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">Actions</th>
         </tr>
     </thead>
 
@@ -38,12 +42,13 @@
 
             <td th:text="${salle.batiment != null ? salle.batiment.codeB : 'Aucun'}"></td>
 
-            <td>
+            <td sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">
                 <a th:href="@{/salles/edit/{numSalle}(numSalle=${salle.numSalle})}">
                     <button type="button">Modifier</button>
                 </a>
 
                 <form th:action="@{/salles/delete/{numSalle}(numSalle=${salle.numSalle})}"
+                      sec:authorize="hasRole('ADMIN')"
                       method="post"
                       style="display:inline"
                       onsubmit="return confirm('Supprimer cette salle ?');">

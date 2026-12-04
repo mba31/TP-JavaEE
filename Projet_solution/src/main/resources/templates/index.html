@@ -5,17 +5,10 @@
 	<title>Universit&eacute; de Montpellier</title>
 </head>
 <body>
-	<h1> Une vieille Universit&eacute; en Europe </h1>
-	<div>
-		Connecté en tant que <strong sec:authentication="name"></strong>
-		(<span th:each="autorite : ${#authentication.authorities}"
-				th:text="${#strings.substringAfter(autorite.authority, 'ROLE_')}"></span>)
 
-		<form th:action="@{/logout}" method="post" style="display:inline">
-			<button type="submit">Déconnexion</button>
-		</form>
-	</div>
-	<hr>
+<div th:replace="~{fragments/entete :: entete}"></div>
+
+	<h1> Une vieille Universit&eacute; en Europe </h1>
 	<p><img width="100px" th:src="@{images/UM_Logo.png}"/> </p> 
 	
 	<div>
@@ -26,7 +19,8 @@
 		<a th:href="@{/salles}">Voir les Salles</a><br>
 		<a th:href="@{/composantes}">Voir les Composantes</a><br>
 		<br>
-		<a th:href="@{/requetes}">Voir les Requêtes et statistiques</a><br>
+		<a th:href="@{/requetes}"
+		   sec:authorize="hasAnyRole('ENSEIGNANT','GESTIONNAIRE','ADMIN')">Voir les Requêtes et statistiques<br></a>
 	</div>
 </body>
 </html>

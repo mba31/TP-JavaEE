@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -8,9 +9,12 @@
 
 <body>
 
+<div th:replace="~{fragments/entete :: entete}"></div>
+
+
 <h1>Liste des composantes</h1>
 
-<a th:href="@{/composantes/new}"><button type="button">+ Ajouter une composante</button></a>
+<a th:href="@{/composantes/new}" sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')"><button type="button">+ Ajouter une composante</button></a>
 
 <br><br>
 
@@ -20,7 +24,7 @@
             <th>Acronyme</th>
             <th>Nom</th>
             <th>Responsable</th>
-            <th>Actions</th>
+            <th sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">Actions</th>
         </tr>
     </thead>
 
@@ -37,12 +41,13 @@
 
             <td th:text="${composante.responsable}"></td>
 
-            <td>
+            <td sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">
                 <a th:href="@{/composantes/edit/{acronyme}(acronyme=${composante.acronyme})}">
                     <button type="button">Modifier</button>
                 </a>
 
                 <form th:action="@{/composantes/delete/{acronyme}(acronyme=${composante.acronyme})}"
+                      sec:authorize="hasRole('ADMIN')"
                       method="post"
                       style="display:inline"
                       onsubmit="return confirm('Supprimer cette composante ?');">

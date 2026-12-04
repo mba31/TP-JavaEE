@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -7,6 +8,9 @@
 </head>
 
 <body>
+
+<div th:replace="~{fragments/entete :: entete}"></div>
+
 
     <h1>Détails du bâtiment</h1>
 
@@ -79,7 +83,7 @@
 	            <th>Acronyme</th>
 	            <th>Nom</th>
 	            <th>Responsable</th>
-	            <th>Actions</th>
+	            <th sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">Actions</th>
 	        </tr>
 	    </thead>
 
@@ -96,7 +100,7 @@
 
 	            <td th:text="${composante.responsable}"></td>
 
-	            <td>
+	            <td sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">
 	                <form th:action="@{/batiments/{codeB}/dissocier/{acronyme}(codeB=${batiment.codeB},acronyme=${composante.acronyme})}"
 	                      method="post"
 	                      onsubmit="return confirm('Retirer cette composante du bâtiment ?');">
@@ -114,7 +118,9 @@
 
 	<br>
 
-		<h2>Associer une composante</h2>
+	<div sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">
+
+	<h2>Associer une composante</h2>
 
 	<form th:action="@{/batiments/{codeB}/associer(codeB=${batiment.codeB})}"
 	      method="post">
@@ -135,6 +141,8 @@
 	    <button type="submit">Associer</button>
 
 	</form>
+
+	</div>
 
 	<hr>
 	

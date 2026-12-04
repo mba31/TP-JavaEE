@@ -9,6 +9,9 @@
 </head>
 <body>
 
+<div th:replace="~{fragments/entete :: entete}"></div>
+
+
 <h1>Modifier un bâtiment</h1>
 
 <form th:action="@{/batiments/update/{codeB}(codeB=${batiment.codeB})}"

@@ -11,6 +11,9 @@
 
 <body>
 
+<div th:replace="~{fragments/entete :: entete}"></div>
+
+
 <h1>Modifier une composante</h1>
 
 <form th:action="@{/composantes/update/{acronyme}(acronyme=${composante.acronyme})}"

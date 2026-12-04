@@ -12,6 +12,9 @@
 
 <body>
 
+<div th:replace="~{fragments/entete :: entete}"></div>
+
+
     <h1>Modifier un campus</h1>
 
     <form th:action="@{/campus/update/{nomC}(nomC=${campus.nomC})}"

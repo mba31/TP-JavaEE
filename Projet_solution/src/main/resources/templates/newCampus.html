@@ -8,6 +8,9 @@
     </style>
 </head>
 <body>
+
+<div th:replace="~{fragments/entete :: entete}"></div>
+
 <h1>Ajouter un Nouveau Campus</h1>
 <form th:action="@{/campus/processNewCampus}" th:object="${campus}" method="post">
     <p>

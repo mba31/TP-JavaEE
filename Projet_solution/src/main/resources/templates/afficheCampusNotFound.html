@@ -5,6 +5,9 @@
 </head>
 <body>
 
+<div th:replace="~{fragments/entete :: entete}"></div>
+
+
 <h2>Campus non trouvé</h2>
 
 <p th:text ="${message}">Le campus demandé n'existe pas.</p>

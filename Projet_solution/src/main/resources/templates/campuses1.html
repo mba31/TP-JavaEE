@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -8,9 +9,12 @@
 
 <body>
 
+<div th:replace="~{fragments/entete :: entete}"></div>
+
+
 <h1>Liste des campus</h1>
 
-<a th:href="@{/campus/newCampus}"><button type="button">+ Ajouter un campus</button></a>
+<a th:href="@{/campus/newCampus}" sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')"><button type="button">+ Ajouter un campus</button></a>
 
 <br><br>
 
@@ -20,7 +24,7 @@
             <th>Nom du campus</th>
             <th>Ville</th>
             <th>Bâtiments</th>
-            <th>Actions</th>
+            <th sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">Actions</th>
         </tr>
     </thead>
 
@@ -44,12 +48,13 @@
                 </p>
             </td>
 
-            <td>
+            <td sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">
                 <a th:href="@{/campus/edit/{nomC}(nomC=${campus.nomC})}">
                     <button type="button">Modifier</button>
                 </a>
 
                 <form th:action="@{/campus/delete/{nomC}(nomC=${campus.nomC})}"
+                      sec:authorize="hasRole('ADMIN')"
                       method="post"
                       style="display:inline"
                       onsubmit="return confirm('Supprimer ce campus ? Ses bâtiments seront aussi supprimés.');">

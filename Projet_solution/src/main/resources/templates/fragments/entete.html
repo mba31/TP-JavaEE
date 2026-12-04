@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!--
+    Bandeau commun à toutes les pages.
+    Inclusion dans une page :  <div th:replace="~{fragments/entete :: entete}"></div>
+-->
+<div th:fragment="entete"
+     style="display:flex; justify-content:space-between; align-items:center;
+            padding:6px 10px; margin-bottom:10px;
+            background:#f0f0f0; border-bottom:1px solid #ccc;">
+
+    <!-- À gauche : utilisateur connecté, son rôle et la déconnexion -->
+    <div sec:authorize="isAuthenticated()">
+        Connecté en tant que <strong sec:authentication="name"></strong>
+        (<span th:each="autorite : ${#authentication.authorities}"
+               th:text="${#strings.substringAfter(autorite.authority, 'ROLE_')}"></span>)
+
+        <form th:action="@{/logout}" method="post" style="display:inline; margin-left:8px;">
+            <button type="submit">Déconnexion</button>
+        </form>
+    </div>
+
+    <!-- À droite : retour à l'accueil depuis n'importe quelle page -->
+    <div>
+        <a th:href="@{/index}">Accueil</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -7,6 +8,9 @@
 </head>
 
 <body>
+
+<div th:replace="~{fragments/entete :: entete}"></div>
+
 
 <h1>Détails de la composante</h1>
 
@@ -41,7 +45,7 @@
             <th>Code du bâtiment</th>
             <th>Année de construction</th>
             <th>Campus</th>
-            <th>Actions</th>
+            <th sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">Actions</th>
         </tr>
     </thead>
 
@@ -58,7 +62,7 @@
 
             <td th:text="${batiment.campus != null ? batiment.campus.nomC : 'Aucun'}"></td>
 
-            <td>
+            <td sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">
                 <form th:action="@{/composantes/{acronyme}/dissocier/{codeB}(acronyme=${composante.acronyme},codeB=${batiment.codeB})}"
                       method="post"
                       onsubmit="return confirm('Retirer ce bâtiment de la composante ?');">
@@ -75,6 +79,8 @@
 <p th:if="${#lists.isEmpty(batiments)}">
     Cette composante n'exploite actuellement aucun bâtiment.
 </p>
+
+<div sec:authorize="hasAnyRole('GESTIONNAIRE','ADMIN')">
 
 <hr>
 
@@ -103,10 +109,12 @@
 <br>
 
 <a th:href="@{/composantes/edit/{acronyme}(acronyme=${composante.acronyme})}">
-    Modifier cette composante
+    <button type="button">Modifier cette composante</button>
 </a>
 
-<br><br>
+</div>
+
+<br>
 
 <a th:href="@{/composantes}">Retour à la liste</a>
 

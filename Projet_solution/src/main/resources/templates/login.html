@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion - Campus de l'UM</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f0f0f0;
+        }
+        .boite {
+            width: 320px;
+            margin: 80px auto;
+            padding: 25px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .boite input {
+            width: 90%;
+            padding: 6px;
+            margin: 6px 0 12px 0;
+        }
+        .boite label {
+            display: block;
+            text-align: left;
+            margin-left: 5%;
+        }
+        .boite button {
+            padding: 8px 20px;
+            cursor: pointer;
+        }
+        .erreur { color: red; }
+        .info   { color: green; }
+    </style>
+</head>
+<body>
+
+<div class="boite">
+
+    <img width="100px" th:src="@{/images/UM_Logo.png}" alt="Université de Montpellier"/>
+
+    <h2>Gestion des campus</h2>
+
+    <!-- /login?error : identifiants refusés par Spring Security -->
+    <p class="erreur" th:if="${param.error}">
+        Identifiant ou mot de passe incorrect.
+    </p>
+
+    <!-- /login?logout : retour après déconnexion -->
+    <p class="info" th:if="${param.logout}">
+        Vous avez été déconnecté.
+    </p>
+
+    <!-- Les noms "username" et "password" sont ceux attendus par Spring Security.
+         th:action ajoute automatiquement le jeton CSRF caché. -->
+    <form th:action="@{/login}" method="post">
+
+        <label for="username">Identifiant :</label>
+        <input type="text" id="username" name="username" required autofocus>
+
+        <label for="password">Mot de passe :</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Se connecter</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
