@@ -7,26 +7,121 @@
     Bandeau commun à toutes les pages.
     Inclusion dans une page :  <div th:replace="~{fragments/entete :: entete}"></div>
 -->
-<div th:fragment="entete"
-     style="display:flex; justify-content:space-between; align-items:center;
-            padding:6px 10px; margin-bottom:10px;
-            background:#f0f0f0; border-bottom:1px solid #ccc;">
+<div th:fragment="entete" class="entete">
 
-    <!-- À gauche : utilisateur connecté, son rôle et la déconnexion -->
+    <style>
+        .entete {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 10px;
+            margin-bottom: 10px;
+            background: #f0f0f0;
+            border-bottom: 1px solid #ccc;
+        }
+        .entete-droite {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Menu déroulant du compte (balise <details> : s'ouvre/se ferme au clic, sans bibliothèque) */
+        .menu-compte {
+            position: relative;
+        }
+        .menu-compte summary {
+            list-style: none;            /* retire le petit triangle par défaut */
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 2px;
+            border-radius: 50%;
+        }
+        .menu-compte summary::-webkit-details-marker { display: none; }
+        .menu-compte summary:hover { background: #ddd; }
+
+        .menu-compte .menu {
+            position: absolute;
+            right: 0;
+            top: 36px;
+            min-width: 200px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            padding: 8px 0;
+            z-index: 100;
+        }
+        .menu-compte .menu .infos {
+            padding: 4px 12px 8px 12px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 6px;
+        }
+        .menu-compte .menu .role {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .menu-compte .menu button {
+            width: 100%;
+            text-align: left;
+            padding: 6px 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .menu-compte .menu button:hover { background: #f0f0f0; }
+    </style>
+
+    <!-- À gauche : utilisateur connecté et son rôle -->
     <div sec:authorize="isAuthenticated()">
         Connecté en tant que <strong sec:authentication="name"></strong>
         (<span th:each="autorite : ${#authentication.authorities}"
                th:text="${#strings.substringAfter(autorite.authority, 'ROLE_')}"></span>)
-
-        <form th:action="@{/logout}" method="post" style="display:inline; margin-left:8px;">
-            <button type="submit">Déconnexion</button>
-        </form>
     </div>
 
-    <!-- À droite : retour à l'accueil depuis n'importe quelle page -->
-    <div>
-        <a th:href="@{/index}">Accueil</a>
+    <!-- À droite : bouton Accueil + icône du compte avec menu déroulant -->
+    <div class="entete-droite">
+
+        <a th:href="@{/index}"><button type="button">Accueil</button></a>
+
+        <details class="menu-compte" sec:authorize="isAuthenticated()">
+
+            <!-- L'icône : cliquer dessus ouvre / ferme le menu -->
+            <summary title="Mon compte">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#555" aria-hidden="true">
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 14a8 8 0 0 1-6.2-2.95C7.1 15.3 9.4 14.5 12 14.5s4.9.8 6.2 2.55A8 8 0 0 1 12 20z"/>
+                </svg>
+            </summary>
+
+            <!-- Le menu -->
+            <div class="menu">
+                <div class="infos">
+                    <strong sec:authentication="name"></strong><br>
+                    <span class="role"
+                          th:each="autorite : ${#authentication.authorities}"
+                          th:text="${#strings.substringAfter(autorite.authority, 'ROLE_')}"></span>
+                </div>
+
+                <!-- Déconnexion : POST /logout (th:action ajoute le jeton CSRF) -->
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Se déconnecter</button>
+                </form>
+            </div>
+
+        </details>
     </div>
+
+    <!-- Ferme le menu si on clique ailleurs sur la page -->
+    <script>
+        document.addEventListener('click', function (e) {
+            document.querySelectorAll('details.menu-compte[open]').forEach(function (menu) {
+                if (!menu.contains(e.target)) {
+                    menu.removeAttribute('open');
+                }
+            });
+        });
+    </script>
 
 </div>
 

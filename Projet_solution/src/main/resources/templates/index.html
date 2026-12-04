@@ -21,6 +21,8 @@
 		<br>
 		<a th:href="@{/requetes}"
 		   sec:authorize="hasAnyRole('ENSEIGNANT','GESTIONNAIRE','ADMIN')">Voir les Requêtes et statistiques<br></a>
+				<a th:href="@{/admin/utilisateurs}"
+		   sec:authorize="hasRole('ADMIN')">Gérer les comptes utilisateurs<br></a>
 	</div>
 </body>
 </html>

@@ -36,6 +36,9 @@ public class SecurityConfig {
                 //     et l'utilisateur y est renvoyé après sa connexion)
                 .requestMatchers("/images/**", "/favicon.ico", "/error", "/acces-refuse").permitAll()
 
+                // 1 bis. Administration des comptes : ADMIN uniquement
+                .requestMatchers("/admin/**").hasRole(ADMIN)
+                
                 // 2. Suppression : ADMIN uniquement
                 .requestMatchers("/*/delete/**").hasRole(ADMIN)
 

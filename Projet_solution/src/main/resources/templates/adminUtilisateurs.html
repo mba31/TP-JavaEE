@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des comptes utilisateurs</title>
+    <style>
+        .erreur { color: red; margin-left: 8px; }
+        .succes { color: green; }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/entete :: entete}"></div>
+
+<h1>Gestion des comptes utilisateurs</h1>
+
+<!-- Message de succès (attribut flash, après une redirection) -->
+<p class="succes" th:if="${succes != null}" th:text="${succes}"></p>
+
+<!-- Message d'erreur (règle métier refusée, attribut flash) -->
+<p class="erreur" th:if="${erreur != null}" th:text="${erreur}"></p>
+
+<!-- ===================== LISTE DES COMPTES ===================== -->
+<h2>Comptes existants</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Login</th>
+            <th>Rôle</th>
+            <th>Changer le rôle</th>
+            <th>Supprimer</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="utilisateur : ${utilisateurs}">
+
+            <td>
+                <span th:text="${utilisateur.login}"></span>
+                <!-- repère le compte de l'administrateur connecté -->
+                <em th:if="${utilisateur.login == #authentication.name}">(vous)</em>
+            </td>
+
+            <td th:text="${utilisateur.role}"></td>
+
+            <!-- Compte de l'admin connecté : aucune action possible -->
+            <td th:if="${utilisateur.login == #authentication.name}" colspan="2">
+                <em>Votre propre compte ne peut pas être modifié ici.</em>
+            </td>
+
+            <!-- Autres comptes : changer le rôle -->
+            <td th:unless="${utilisateur.login == #authentication.name}">
+                <form th:action="@{/admin/utilisateurs/{login}/role(login=${utilisateur.login})}"
+                      method="post" style="display:inline">
+                    <select name="role">
+                        <option th:each="r : ${roles}"
+                                th:value="${r}"
+                                th:text="${r}"
+                                th:selected="${r == utilisateur.role}">
+                        </option>
+                    </select>
+                    <button type="submit">Changer</button>
+                </form>
+            </td>
+
+            <!-- Autres comptes : supprimer -->
+            <td th:unless="${utilisateur.login == #authentication.name}">
+                <form th:action="@{/admin/utilisateurs/{login}/delete(login=${utilisateur.login})}"
+                      method="post" style="display:inline"
+                      th:attr="onsubmit=|return confirm('Supprimer le compte ${utilisateur.login} ?');|">
+                    <button type="submit">Supprimer</button>
+                </form>
+            </td>
+
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    <strong>Nombre de comptes :</strong>
+    <span th:text="${#lists.size(utilisateurs)}"></span>
+</p>
+
+<hr>
+
+<!-- ===================== CRÉATION D'UN COMPTE ===================== -->
+<h2>Créer un compte</h2>
+
+<form th:action="@{/admin/utilisateurs/create}"
+      th:object="${utilisateurForm}"
+      method="post">
+
+    <p>
+        <label>Login :</label>
+        <input type="text" th:field="*{login}" maxlength="30" required>
+        <span class="erreur" th:if="${#fields.hasErrors('login')}" th:errors="*{login}"></span>
+    </p>
+
+    <p>
+        <label>Mot de passe :</label>
+        <input type="password" th:field="*{motDePasse}" minlength="6" maxlength="72" required>
+        <span class="erreur" th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}"></span>
+    </p>
+
+    <p>
+        <label>Confirmer le mot de passe :</label>
+        <input type="password" th:field="*{confirmation}" required>
+        <span class="erreur" th:if="${#fields.hasErrors('confirmation')}" th:errors="*{confirmation}"></span>
+    </p>
+
+    <p>
+        <label>Rôle :</label>
+        <select th:field="*{role}" required>
+            <option value="">-- Sélectionner un rôle --</option>
+            <option th:each="r : ${roles}"
+                    th:value="${r}"
+                    th:text="${r}">
+            </option>
+        </select>
+        <span class="erreur" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></span>
+    </p>
+
+    <button type="submit">Créer le compte</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/index}"><button type="button">Retour à l'accueil</button></a>
+
+</body>
+</html>
